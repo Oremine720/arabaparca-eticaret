@@ -1,0 +1,24 @@
+# OS dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Loglar
+*.log
+npm-debug.log*
+
+# Node (gelecekte eklenirse)
+node_modules/
+
+# Ortam değişkenleri
+.env
+.env.local
+
+# Geçici dosyalar
+*.tmp

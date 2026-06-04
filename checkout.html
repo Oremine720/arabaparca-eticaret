@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Güvenli ödeme ve sipariş tamamlama - OtoParça.">
+    <meta name="theme-color" content="#0d0f12">
+    <title>Ödeme Yap | OtoParça</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Checkout Sayfası Özel Stilleri */
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 32px;
+            padding-block: 40px;
+            align-items: start;
+        }
+        .checkout-step {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            overflow: hidden;
+            transition: opacity var(--transition);
+        }
+        .checkout-step--disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .checkout-step__header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--color-surface-2);
+        }
+        .checkout-step__number {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            color: #fff;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .checkout-step--disabled .checkout-step__number {
+            background: var(--color-border);
+            color: var(--color-text-muted);
+        }
+        .checkout-step__title {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+        .checkout-step__body {
+            padding: 24px;
+        }
+
+        /* Sipariş Özeti */
+        .checkout-summary {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            position: sticky;
+            top: calc(var(--header-h) + 20px);
+        }
+        .checkout-summary__title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .summary-items {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 6px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            color: var(--color-text-muted);
+        }
+        .summary-item__name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 220px;
+            color: var(--color-text);
+        }
+
+        /* Kart Mockup */
+        .card-wrapper {
+            perspective: 1000px;
+            margin: 20px auto 30px;
+            width: 100%;
+            max-width: 340px;
+            height: 200px;
+        }
+        .credit-card-mock {
+            width: 100%; height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            color: #fff;
+            font-family: monospace;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .credit-card-mock--flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #2c3e50, #000000);
+            padding: 0;
+            justify-content: flex-start;
+        }
+        .card-chip {
+            width: 44px; height: 32px;
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            border-radius: 6px;
+        }
+        .card-brand {
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-style: italic;
+            text-align: right;
+        }
+        .card-number-display {
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            margin-top: 24px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        .card-holder-display {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 220px;
+        }
+        .card-expiry-display {
+            font-size: 0.85rem;
+            text-align: right;
+        }
+        .card-stripe {
+            width: 100%; height: 42px;
+            background: #111;
+            margin-top: 24px;
+        }
+        .card-signature-display {
+            width: 70%; height: 32px;
+            background: #fff;
+            margin-left: 20px;
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: #000;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        /* Başarı Paneli */
+        .success-panel {
+            text-align: center;
+            padding: 60px 40px;
+            max-width: 600px;
+            margin: 40px auto;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.5);
+        }
+        .success-icon {
+            width: 72px; height: 72px;
+            border-radius: 50%;
+            background: rgba(33,169,87,0.15);
+            color: var(--color-success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2.2rem;
+            border: 2px solid var(--color-success);
+        }
+
+        /* Adres Seçim Kartları */
+        .checkout-address-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .checkout-address-card {
+            border: 1.5px solid var(--color-border);
+            background: var(--color-surface-2);
+            border-radius: var(--radius);
+            padding: 16px;
+            cursor: pointer;
+            position: relative;
+            transition: border-color var(--transition), background-color var(--transition);
+        }
+        .checkout-address-card:hover {
+            border-color: var(--color-text-muted);
+        }
+        .checkout-address-card--selected {
+            border-color: var(--color-accent);
+            background: rgba(225,6,0,0.04);
+        }
+        .checkout-address-card input[type="radio"] {
+            position: absolute;
+            top: 16px; right: 16px;
+            accent-color: var(--color-accent);
+        }
+
+        /* Yükleme Ekranı */
+        .overlay-loader {
+            position: fixed;
+            inset: 0;
+            background: rgba(13,15,18,0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            color: #fff;
+        }
+        .spinner {
+            width: 50px; height: 50px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: var(--color-accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Auth checkout card */
+        .checkout-auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 24px;
+        }
+        .checkout-auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            color: var(--color-text-muted);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: color var(--transition), border-color var(--transition);
+        }
+        .checkout-auth-tab.active {
+            color: var(--color-text);
+            border-bottom-color: var(--color-accent);
+        }
+
+        @media (max-width: 900px) {
+            .checkout-layout { grid-template-columns: 1fr; }
+            .checkout-summary { position: static; margin-top: 24px; }
+            .checkout-address-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================= HEADER (ortak) ============================= -->
+    <header class="header">
+        <div class="header__inner container">
+            <a href="index.html" class="logo" aria-label="OtoParça Ana Sayfa">
+                <svg class="logo__mark" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+            </a>
+
+            <form class="search" role="search" action="urunler.html" method="get">
+                <input class="search__input" type="search" name="q" placeholder="Marka, parça veya OEM numarası ara..." aria-label="Ürün ara">
+                <button class="search__btn" type="submit" aria-label="Aramayı başlat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                        <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+
+            <nav class="nav" id="primary-nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Ana Sayfa</a></li>
+                    <li><a href="urunler.html" class="nav__link">Ürünler</a></li>
+                    <li><a href="blog.html" class="nav__link">Bakım Rehberi</a></li>
+                    <li><a href="hakkimizda.html" class="nav__link">Hakkımızda</a></li>
+                </ul>
+            </nav>
+
+            <a href="sepet.html" class="cart-icon" aria-label="Sepetim">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="9" cy="20" r="1.6" fill="currentColor"/>
+                    <circle cx="18" cy="20" r="1.6" fill="currentColor"/>
+                </svg>
+                <span class="cart-icon__badge" data-cart-count>0</span>
+            </a>
+
+            <div id="auth-btn"></div>
+
+            <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat" aria-controls="primary-nav" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- SAYFA BAŞLIĞI -->
+    <section class="page-head page-head--slim">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Sayfa yolu">
+                <a href="index.html">Ana Sayfa</a>
+                <span aria-hidden="true">/</span>
+                <a href="sepet.html">Sepetim</a>
+                <span aria-hidden="true">/</span>
+                <span class="breadcrumb__current">Ödeme Yap</span>
+            </nav>
+            <h1 class="page-head__title">Ödeme ve Sipariş</h1>
+        </div>
+    </section>
+
+    <!-- CHECKOUT LEYOUT -->
+    <main class="container" id="checkout-main-container">
+        <div class="checkout-layout" id="checkout-grid">
+
+            <!-- Sol Kolon: Adımlar -->
+            <section class="checkout-steps" aria-label="Ödeme adımları">
+
+                <!-- GUEST / AUTH STEP (Sadece üye girişi yapılmamışsa görünür) -->
+                <div class="checkout-step" id="step-auth" style="display:none">
+                    <div class="checkout-step__header">
+                        <span class="checkout-step__number">1</span>
+                        <h2 class="checkout-step__title">Üye Girişi / Kayıt Ol</h2>
+                    </div>
+                    <div class="checkout-step__body">
+                        <div class="checkout-auth-tabs">
+                            <button class="checkout-auth-tab active" id="tab-login-btn" onclick="toggleAuthTab('login')">Giriş Yap</button>
+                            <button class="checkout-auth-tab" id="tab-register-btn" onclick="toggleAuthTab('register')">Kayıt Ol</button>
+                        </div>
+
+                        <!-- Hata Kutusu -->
+                        <div class="auth-error" id="checkout-auth-error" style="margin-bottom:16px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            <span id="checkout-auth-error-msg"></span>
+                        </div>
+
+                        <!-- Giriş Formu -->
+                        <form id="checkout-login-form">
+                            <div class="form-group">
+                                <label for="chk-login-email">E-Posta Adresi</label>
+                                <input type="email" id="chk-login-email" required placeholder="ornek@mail.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="chk-login-password">Şifre</label>
+                                <input type="password" id="chk-login-password" required placeholder="••••••••">
+                            </div>
+                            <button class="btn btn--primary btn--lg" type="submit" style="width:100%;margin-top:10px;">Giriş Yap ve Devam Et</button>
+                            <div class="auth-divider"><span>veya</span></div>
+                            <button class="btn--social" type="button" onclick="checkoutGoogleLogin()" style="margin-bottom:0;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" style="margin-right:8px;"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                                Google ile Giriş Yap
+                            </button>
+                        </form>
+
+
+                        <!-- Kayıt Formu -->
+                        <form id="checkout-register-form" style="display:none">
+                            <div class="form-group">
+                                <label for="chk-reg-name">Ad Soyad</label>
+                                <input type="text" id="chk-reg-name" required placeholder="Adınız Soyadınız">
+                            </div>
+                            <div class="form-2col" style="margin-bottom:0;">
+                                <div class="form-group">
+                                    <label for="chk-reg-email">E-Posta Adresi</label>
+                                    <input type="email" id="chk-reg-email" required placeholder="ornek@mail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="chk-reg-phone">Telefon Numarası</label>
+                                    <input type="tel" id="chk-reg-phone" placeholder="05XX XXX XX XX">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="chk-reg-password">Şifre</label>
+                                <input type="password" id="chk-reg-password" required placeholder="En az 6 karakter">
+                            </div>
+                            <button class="btn btn--primary btn--lg" type="submit" style="width:100%;margin-top:10px;">Hesap Oluştur ve Devam Et</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ADIM 1 / 2: TESLİMAT ADRESİ -->
+                <div class="checkout-step" id="step-address">
+                    <div class="checkout-step__header">
+                        <span class="checkout-step__number" id="num-address">1</span>
+                        <h2 class="checkout-step__title">Teslimat &amp; Fatura Adresi</h2>
+                    </div>
+                    <div class="checkout-step__body">
+                        <!-- Kayıtlı adresler listesi -->
+                        <div class="checkout-address-grid" id="checkout-addresses-list">
+                            <!-- JS tarafından doldurulacak -->
+                        </div>
+
+                        <!-- Hızlı yeni adres ekleme butonu -->
+                        <button class="btn btn--ghost btn--sm" onclick="showNewAddressForm()" id="show-addr-form-btn">
+                            ➕ Yeni Adres Ekle
+                        </button>
+
+                        <!-- Yeni Adres Formu (Gizli) -->
+                        <div id="checkout-new-address-form" style="display:none;margin-top:20px;padding-top:20px;border-top:1px dashed var(--color-border);">
+                            <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:14px;">Yeni Adres Bilgileri</h3>
+                            <form id="new-address-checkout-form" onsubmit="saveCheckoutAddress(event)">
+                                <div class="form-group">
+                                    <label for="c-addr-title">Adres Başlığı *</label>
+                                    <input type="text" id="c-addr-title" placeholder="Örn: Evim, Ofis" required>
+                                </div>
+                                <div class="form-2col" style="margin-bottom:0;">
+                                    <div class="form-group">
+                                        <label for="c-addr-city">İl *</label>
+                                        <input type="text" id="c-addr-city" placeholder="Örn: İstanbul" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="c-addr-district">İlçe *</label>
+                                        <input type="text" id="c-addr-district" placeholder="Örn: Kadıköy" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="c-addr-text">Açık Adres *</label>
+                                    <textarea id="c-addr-text" placeholder="Cadde, sokak, daire no..." required style="min-height:70px;"></textarea>
+                                </div>
+                                <div style="display:flex;gap:12px;margin-top:10px;">
+                                    <button class="btn btn--primary" type="submit">Adresi Kaydet</button>
+                                    <button class="btn btn--ghost" type="button" onclick="hideNewAddressForm()">İptal</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADIM 2 / 3: ÖDEME BİLGİLERİ -->
+                <div class="checkout-step checkout-step--disabled" id="step-payment">
+                    <div class="checkout-step__header">
+                        <span class="checkout-step__number" id="num-payment">2</span>
+                        <h2 class="checkout-step__title">Ödeme Yöntemi</h2>
+                    </div>
+                    <div class="checkout-step__body">
+
+                        <!-- Ödeme Seçenekleri Tabi -->
+                        <div class="checkout-auth-tabs" style="margin-bottom:20px;">
+                            <button class="checkout-auth-tab active" id="tab-cc-btn" onclick="switchPaymentType('cc')">Kredi / Banka Kartı</button>
+                            <button class="checkout-auth-tab" id="tab-eft-btn" onclick="switchPaymentType('eft')">Havale / EFT</button>
+                        </div>
+
+                        <!-- 1. Kredi Kartı Seçeneği -->
+                        <div id="payment-cc-area">
+                            <!-- 3D Kart Mockup -->
+                            <div class="card-wrapper">
+                                <div class="credit-card-mock" id="card-mock">
+                                    <!-- Kart Ön Yüzü -->
+                                    <div class="card-front">
+                                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                                            <div class="card-chip"></div>
+                                            <div class="card-brand" id="card-mock-brand">CARD</div>
+                                        </div>
+                                        <div class="card-number-display" id="card-mock-number">•••• •••• •••• ••••</div>
+                                        <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+                                            <div>
+                                                <div style="font-size:0.6rem;opacity:0.7;margin-bottom:2px;text-transform:uppercase;">Kart Sahibi</div>
+                                                <div class="card-holder-display" id="card-mock-holder">AD SOYAD</div>
+                                            </div>
+                                            <div>
+                                                <div style="font-size:0.6rem;opacity:0.7;margin-bottom:2px;text-transform:uppercase;">S.K.T</div>
+                                                <div class="card-expiry-display" id="card-mock-expiry">AA/YY</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Kart Arka Yüzü -->
+                                    <div class="card-back">
+                                        <div class="card-stripe"></div>
+                                        <div style="margin-top:14px;">
+                                            <div style="font-size:0.55rem;opacity:0.7;margin-left:22px;margin-bottom:4px;text-transform:uppercase;">Güvenlik Kodu (CVV)</div>
+                                            <div class="card-signature-display" id="card-mock-cvv">•••</div>
+                                        </div>
+                                        <div style="text-align:right;padding-right:20px;font-size:0.65rem;opacity:0.4;margin-top:16px;">OtoParça Secure Pay</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kart Giriş Formu -->
+                            <form id="credit-card-form" onsubmit="processCCPayment(event)">
+                                <div class="form-group">
+                                    <label for="cc-name">Kart Üzerindeki İsim</label>
+                                    <input type="text" id="cc-name" placeholder="AD SOYAD" required oninput="updateCardMock('holder', this.value)">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cc-num">Kart Numarası</label>
+                                    <input type="text" id="cc-num" placeholder="0000 0000 0000 0000" maxlength="19" required oninput="formatCardNumber(this)">
+                                </div>
+                                <div class="form-2col">
+                                    <div class="form-group">
+                                        <label for="cc-expiry">Son Kullanma Tarihi</label>
+                                        <input type="text" id="cc-expiry" placeholder="AA/YY" maxlength="5" required oninput="formatExpiry(this)">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cc-cvv">CVV (Güvenlik Kodu)</label>
+                                        <input type="text" id="cc-cvv" placeholder="000" maxlength="3" required onfocus="flipCard(true)" onblur="flipCard(false)" oninput="updateCardMock('cvv', this.value)">
+                                    </div>
+                                </div>
+                                <button class="btn btn--primary btn--lg btn--block" type="submit" style="margin-top:16px;">
+                                    Siparişi Tamamla (Güvenli Ödeme)
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- 2. Havale/EFT Seçeneği -->
+                        <div id="payment-eft-area" style="display:none;">
+                            <div style="background:var(--color-surface-2);border:1px solid var(--color-border);padding:18px;border-radius:var(--radius);margin-bottom:20px;line-height:1.7;">
+                                <strong style="color:var(--color-text);display:block;margin-bottom:10px;">Banka Hesap Bilgilerimiz:</strong>
+                                <p style="font-size:0.86rem;color:var(--color-text-muted);">
+                                    <strong>Banka:</strong> Akbank T.A.Ş.<br>
+                                    <strong>Alıcı:</strong> OtoParça Yedek Parça Ltd. Şti.<br>
+                                    <strong>IBAN:</strong> TR98 0004 6000 1234 5678 9012 34<br>
+                                    <strong>Açıklama:</strong> <span style="color:var(--color-accent);font-weight:700;" id="eft-desc-code">OTP-XXXXX</span> (Lütfen sipariş açıklamasına bu kodu yazın)
+                                </p>
+                            </div>
+                            <p style="font-size:0.8rem;color:var(--color-text-muted);margin-bottom:16px;">
+                                💡 Havale işleminiz bize ulaştıktan sonra siparişiniz hazırlanmaya başlanacaktır. 24 saat içinde yapılmayan ödemeler otomatik iptal edilir.
+                            </p>
+                            <button class="btn btn--primary btn--lg btn--block" onclick="processEFTPayment()">
+                                Siparişi Onayla
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Sağ Kolon: Sipariş Özeti -->
+            <aside class="checkout-summary" aria-label="Sipariş Özeti">
+                <h2 class="checkout-summary__title">Sipariş Özeti</h2>
+
+                <!-- Sepet Ürünleri Listesi -->
+                <div class="summary-items" id="checkout-summary-items">
+                    <!-- JS ile doldurulacak -->
+                </div>
+
+                <dl class="summary__lines" style="border-top:1px solid var(--color-border);padding-top:16px;margin-bottom:16px;">
+                    <div class="summary__line">
+                        <dt>Ara Toplam</dt>
+                        <dd id="chk-subtotal">0,00 ₺</dd>
+                    </div>
+                    <div class="summary__line">
+                        <dt>Kargo</dt>
+                        <dd class="summary__free">Ücretsiz</dd>
+                    </div>
+                    <div class="summary__line summary__line--discount" id="chk-discount-row" style="display:none">
+                        <dt>İndirim</dt>
+                        <dd id="chk-discount">−0,00 ₺</dd>
+                    </div>
+                </dl>
+
+                <div class="summary__total" style="border-top:none;padding-top:0;margin-bottom:20px;">
+                    <span>Genel Toplam</span>
+                    <span class="summary__total-price" id="chk-total-price" style="font-size:1.3rem;">0,00 ₺</span>
+                </div>
+
+                <p class="summary__secure" style="justify-content:center;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/></svg>
+                    256-bit SSL ile güvenli ödeme
+                </p>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- BAŞARILI SİPARİŞ PANELİ (Gizli) -->
+    <div class="container" id="checkout-success-container" style="display:none;">
+        <div class="success-panel">
+            <div class="success-icon">✓</div>
+            <h2 style="font-family:var(--font-heading);font-weight:800;font-size:1.8rem;margin-bottom:12px;">Siparişiniz Alındı!</h2>
+            <p style="color:var(--color-text-muted);font-size:0.95rem;line-height:1.7;margin-bottom:30px;">
+                Siparişiniz başarıyla oluşturulmuştur. Sipariş numaranız: <strong style="color:var(--color-text);" id="success-order-id">OTP-XXXXX</strong>.<br>
+                Siparişinizin durumunu profil sayfanızdaki "Siparişlerim" sekmesinden takip edebilirsiniz.
+            </p>
+            <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+                <a href="hesap.html?tab=siparisler" class="btn btn--primary">Siparişlerime Git</a>
+                <a href="urunler.html" class="btn btn--ghost">Alışverişe Devam Et</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- YÜKLEME EKRANI OVERLAY -->
+    <div class="overlay-loader" id="overlay-loader">
+        <div class="spinner"></div>
+        <h3 id="loader-text">Ödeme Doğrulanıyor...</h3>
+        <p style="font-size:0.85rem;color:var(--color-text-muted);margin-top:6px;">Lütfen tarayıcınızı kapatmayın veya yenilemeyin.</p>
+    </div>
+
+    <!-- ============================= FOOTER ============================= -->
+    <footer class="footer">
+        <div class="footer__top container">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="logo logo--light">
+                    <svg class="logo__mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                    </svg>
+                    <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+                </a>
+                <p class="footer__about">Türkiye'nin güvenilir araba yedek parça platformu.</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__heading">Kurumsal</h4>
+                <ul class="footer__links">
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="hakkimizda.html?tab=magazalar">Mağazalarımız</a></li>
+                    <li><a href="hakkimizda.html?tab=kariyer">Kariyer</a></li>
+                    <li><a href="hakkimizda.html?tab=bayilik">Bayilik</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__heading">Müşteri Hizmetleri</h4>
+                <ul class="footer__links">
+                    <li><a href="musteri.html">Sipariş Takibi</a></li>
+                    <li><a href="musteri.html?tab=iade">İade &amp; Değişim</a></li>
+                    <li><a href="musteri.html?tab=kargo">Kargo Bilgileri</a></li>
+                    <li><a href="musteri.html?tab=sss">Sıkça Sorulan Sorular</a></li>
+                </ul>
+            </div>
+            <div class="footer__col footer__col--news">
+                <h4 class="footer__heading">E-Bülten</h4>
+                <p class="footer__news-text">Kampanya ve indirimlerden ilk sen haberdar ol.</p>
+                <form class="newsletter">
+                    <input class="newsletter__input" type="email" placeholder="E-posta adresin" required>
+                    <button class="btn btn--primary" type="submit">Abone Ol</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="footer__bottom-inner container">
+                <p class="footer__copy">© 2026 OtoParça. Tüm hakları saklıdır.</p>
+                <div class="footer__payments">
+                    <span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span>
+                    <span class="pay-chip">Troy</span><span class="pay-chip">Havale</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Sayfa Değişkenleri
+        var cartTotal = 0;
+        var selectedAddressId = null;
+        var paymentType = 'cc'; // 'cc' veya 'eft'
+        var tempOrderCode = 'OTP-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 90000);
+
+        // DOM Elementleri
+        var stepAuth = document.getElementById('step-auth');
+        var stepAddress = document.getElementById('step-address');
+        var stepPayment = document.getElementById('step-payment');
+
+        var numAddress = document.getElementById('num-address');
+        var numPayment = document.getElementById('num-payment');
+
+        var checkoutAddressesList = document.getElementById('checkout-addresses-list');
+        var checkoutSummaryItems = document.getElementById('checkout-summary-items');
+        var chkSubtotal = document.getElementById('chk-subtotal');
+        var chkDiscountRow = document.getElementById('chk-discount-row');
+        var chkDiscount = document.getElementById('chk-discount');
+        var chkTotalPrice = document.getElementById('chk-total-price');
+
+        var overlayLoader = document.getElementById('overlay-loader');
+        var loaderText = document.getElementById('loader-text');
+        var eftDescCode = document.getElementById('eft-desc-code');
+
+        // Sayfa Başlangıç Kontrolü
+        function checkState() {
+            // Sepette ürün var mı?
+            var cart = JSON.parse(localStorage.getItem('otoparca_cart')) || [];
+            if (cart.length === 0) {
+                alert('Sepetiniz boş! Alışveriş sayfasına yönlendiriliyorsunuz.');
+                window.location.href = 'urunler.html';
+                return;
+            }
+
+            // Sipariş özetini doldur
+            renderSummary(cart);
+
+            // Giriş yapılmış mı?
+            var isLoggedIn = window.OTO_AUTH.isLoggedIn();
+
+            if (!isLoggedIn) {
+                // Giriş yapılmamışsa Adım 1: Auth kartını göster
+                stepAuth.style.display = 'block';
+
+                // Diğer adımları disabled yap
+                stepAddress.classList.add('checkout-step--disabled');
+                stepPayment.classList.add('checkout-step--disabled');
+
+                numAddress.textContent = '2';
+                numPayment.textContent = '3';
+            } else {
+                // Giriş yapılmışsa Auth kartını gizle
+                stepAuth.style.display = 'none';
+
+                // Adımları aktif yap
+                stepAddress.classList.remove('checkout-step--disabled');
+                numAddress.textContent = '1';
+                numPayment.textContent = '2';
+
+                // Kullanıcı adreslerini yükle
+                loadUserAddresses();
+            }
+
+            // Havale açıklama kodunu set et
+            if (eftDescCode) {
+                eftDescCode.textContent = tempOrderCode;
+            }
+        }
+
+        /* ---------- Üye Girişi / Kayıt Ol Adım İşlemleri ---------- */
+        function toggleAuthTab(type) {
+            var tabLogin = document.getElementById('tab-login-btn');
+            var tabRegister = document.getElementById('tab-register-btn');
+            var formLogin = document.getElementById('checkout-login-form');
+            var formRegister = document.getElementById('checkout-register-form');
+
+            if (type === 'login') {
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+                formLogin.style.display = 'block';
+                formRegister.style.display = 'none';
+            } else {
+                tabLogin.classList.remove('active');
+                tabRegister.classList.add('active');
+                formLogin.style.display = 'none';
+                formRegister.style.display = 'block';
+            }
+            hideAuthError();
+        }
+
+        function showAuthError(msg) {
+            var box = document.getElementById('checkout-auth-error');
+            var msgEl = document.getElementById('checkout-auth-error-msg');
+            msgEl.textContent = msg;
+            box.classList.add('visible');
+        }
+        function hideAuthError() {
+            document.getElementById('checkout-auth-error').classList.remove('visible');
+        }
+
+        // Giriş Submit
+        document.getElementById('checkout-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            hideAuthError();
+            var email = document.getElementById('chk-login-email').value.trim();
+            var password = document.getElementById('chk-login-password').value;
+
+            var res = window.OTO_AUTH.login(email, password);
+            if (res.ok) {
+                if (typeof window.showToast === 'function') {
+                    window.showToast('✓ Giriş başarılı!', 'success');
+                }
+                setTimeout(function() {
+                    // Sayfa durumunu yeniden kontrol et (giriş yapıldı)
+                    checkState();
+                    // Header'ı güncelle
+                    if (typeof renderAuthButton === 'function') renderAuthButton();
+                }, 600);
+            } else {
+                showAuthError(res.msg);
+            }
+        });
+
+        // Kayıt Submit
+        document.getElementById('checkout-register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            hideAuthError();
+            var name = document.getElementById('chk-reg-name').value.trim();
+            var email = document.getElementById('chk-reg-email').value.trim();
+            var phone = document.getElementById('chk-reg-phone').value.trim();
+            var password = document.getElementById('chk-reg-password').value;
+
+            if (password.length < 6) {
+                showAuthError('Şifre en az 6 karakter olmalıdır.');
+                return;
+            }
+
+            var res = window.OTO_AUTH.register(name, email, password);
+            if (res.ok) {
+                // Kayıt başarılı olduysa telefonu da profile kaydet
+                if (phone) {
+                    window.OTO_AUTH.updateProfile({ phone: phone });
+                }
+
+                if (typeof window.showToast === 'function') {
+                    window.showToast('✓ Kayıt başarılı ve giriş yapıldı!', 'success');
+                }
+                setTimeout(function() {
+                    checkState();
+                    if (typeof renderAuthButton === 'function') renderAuthButton();
+                }, 600);
+            } else {
+                showAuthError(res.msg);
+            }
+        });
+
+        // Google ile Giriş Yap (Checkout)
+        window.checkoutGoogleLogin = function() {
+            var width = 500, height = 600;
+            var left = (screen.width / 2) - (width / 2);
+            var top = (screen.height / 2) - (height / 2);
+            window.open('google-giris.html', 'GoogleLoginPopup', 'width=' + width + ',height=' + height + ',top=' + top + ',left=' + left);
+        };
+
+        // Google Login postMessage dinleyicisi (Checkout)
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'GOOGLE_AUTH_SUCCESS') {
+                var googleUser = event.data.user;
+                if (!googleUser) return;
+                
+                showLoader('Google ile giriş yapılıyor...');
+                setTimeout(function() {
+                    var result = window.OTO_AUTH.loginWithGoogle(googleUser.name, googleUser.email);
+                    hideLoader();
+                    if (result.ok) {
+                        if (typeof window.showToast === 'function') {
+                            window.showToast('✓ Giriş başarılı!', 'success');
+                        }
+                        checkState();
+                        if (typeof renderAuthButton === 'function') renderAuthButton();
+                    } else {
+                        showAuthError('Google girişi başarısız oldu.');
+                    }
+                }, 600);
+            }
+        });
+
+        /* ---------- Adres Adım İşlemleri ---------- */
+        function loadUserAddresses() {
+            var user = window.OTO_AUTH.getUser();
+            if (!user) return;
+
+            var addresses = user.addresses || [];
+            if (addresses.length === 0) {
+                checkoutAddressesList.innerHTML = '<p style="grid-column:1/-1;color:var(--color-text-muted);font-size:0.9rem;">Kayıtlı adresiniz bulunmamaktadır. Lütfen yeni bir adres ekleyin.</p>';
+                stepPayment.classList.add('checkout-step--disabled');
+                return;
+            }
+
+            var html = '';
+            addresses.forEach(function(addr) {
+                var selected = addr.isDefault ? 'checkout-address-card--selected' : '';
+                var checked = addr.isDefault ? 'checked' : '';
+
+                if (addr.isDefault) {
+                    selectedAddressId = addr.id;
+                    // Ödeme adımını aktifleştir
+                    stepPayment.classList.remove('checkout-step--disabled');
+                }
+
+                html +=
+                    '<div class="checkout-address-card ' + selected + '" onclick="selectAddress(\'' + addr.id + '\', this)">' +
+                        '<input type="radio" name="checkout_addr" value="' + addr.id + '" ' + checked + '>' +
+                        '<strong style="display:block;margin-bottom:6px;font-size:0.92rem;">' + addr.title + '</strong>' +
+                        '<p style="font-size:0.82rem;color:var(--color-text-muted);line-height:1.5;">' + addr.text + '<br>' + addr.district + ' / ' + addr.city + '</p>' +
+                    '</div>';
+            });
+            checkoutAddressesList.innerHTML = html;
+        }
+
+        window.selectAddress = function(id, cardEl) {
+            selectedAddressId = id;
+            document.querySelectorAll('.checkout-address-card').forEach(function(c) {
+                c.classList.remove('checkout-address-card--selected');
+                var rad = c.querySelector('input[type="radio"]');
+                if (rad) rad.checked = false;
+            });
+            cardEl.classList.add('checkout-address-card--selected');
+            var radio = cardEl.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+
+            // Ödeme adımını aktifleştir
+            stepPayment.classList.remove('checkout-step--disabled');
+        };
+
+        function showNewAddressForm() {
+            document.getElementById('checkout-new-address-form').style.display = 'block';
+            document.getElementById('show-addr-form-btn').style.display = 'none';
+        }
+        function hideNewAddressForm() {
+            document.getElementById('checkout-new-address-form').style.display = 'none';
+            document.getElementById('show-addr-form-btn').style.display = 'block';
+            document.getElementById('new-address-checkout-form').reset();
+        }
+
+        window.saveCheckoutAddress = function(e) {
+            e.preventDefault();
+            var title = document.getElementById('c-addr-title').value.trim();
+            var city = document.getElementById('c-addr-city').value.trim();
+            var district = document.getElementById('c-addr-district').value.trim();
+            var text = document.getElementById('c-addr-text').value.trim();
+
+            if (!title || !city || !district || !text) return;
+
+            var users = JSON.parse(localStorage.getItem('oto_users')) || [];
+            var session = window.OTO_AUTH.getUser();
+            var userIdx = users.findIndex(function(u) { return u.id === session.id; });
+
+            if (userIdx > -1) {
+                var user = users[userIdx];
+                if (!user.addresses) user.addresses = [];
+
+                // Yeni eklenen adresi varsayılan yap
+                user.addresses.forEach(function(a) { a.isDefault = false; });
+
+                var newAddr = {
+                    id: 'ADR-' + Date.now(),
+                    title: title,
+                    city: city,
+                    district: district,
+                    text: text,
+                    isDefault: true
+                };
+
+                user.addresses.push(newAddr);
+                users[userIdx] = user;
+                localStorage.setItem('oto_users', JSON.stringify(users));
+
+                var sessionUser = Object.assign({}, user);
+                delete sessionUser.password;
+                localStorage.setItem('oto_session', JSON.stringify(sessionUser));
+
+                hideNewAddressForm();
+                loadUserAddresses();
+                if (typeof window.showToast === 'function') {
+                    window.showToast('✅ Yeni adres kaydedildi ve seçildi.', 'success');
+                }
+            }
+        };
+
+        /* ---------- Ödeme Adım İşlemleri ---------- */
+        function switchPaymentType(type) {
+            paymentType = type;
+            var tabCC = document.getElementById('tab-cc-btn');
+            var tabEFT = document.getElementById('tab-eft-btn');
+            var ccArea = document.getElementById('payment-cc-area');
+            var eftArea = document.getElementById('payment-eft-area');
+
+            if (type === 'cc') {
+                tabCC.classList.add('active');
+                tabEFT.classList.remove('active');
+                ccArea.style.display = 'block';
+                eftArea.style.display = 'none';
+            } else {
+                tabCC.classList.remove('active');
+                tabEFT.classList.add('active');
+                ccArea.style.display = 'none';
+                eftArea.style.display = 'block';
+            }
+        }
+
+        // Kredi Kartı Mockup İnteraktif Güncelleme
+        window.updateCardMock = function(field, val) {
+            if (field === 'holder') {
+                document.getElementById('card-mock-holder').textContent = val.trim() ? val.toUpperCase() : 'AD SOYAD';
+            } else if (field === 'cvv') {
+                document.getElementById('card-mock-cvv').textContent = val ? val : '•••';
+            }
+        };
+
+        window.formatCardNumber = function(input) {
+            var val = input.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            var formatted = '';
+            for (var i = 0; i < val.length; i++) {
+                if (i > 0 && i % 4 === 0) formatted += ' ';
+                formatted += val[i];
+            }
+            input.value = formatted;
+            document.getElementById('card-mock-number').textContent = formatted ? formatted : '•••• •••• •••• ••••';
+
+            // Marka Tespiti
+            var brandEl = document.getElementById('card-mock-brand');
+            if (val.startsWith('4')) {
+                brandEl.textContent = 'VISA';
+            } else if (val.startsWith('5')) {
+                brandEl.textContent = 'MASTERCARD';
+            } else if (val.startsWith('9')) {
+                brandEl.textContent = 'TROY';
+            } else {
+                brandEl.textContent = 'CARD';
+            }
+        };
+
+        window.formatExpiry = function(input) {
+            var val = input.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            if (val.length >= 2) {
+                input.value = val.substring(0, 2) + '/' + val.substring(2, 4);
+            } else {
+                input.value = val;
+            }
+            document.getElementById('card-mock-expiry').textContent = input.value ? input.value : 'AA/YY';
+        };
+
+        window.flipCard = function(flipped) {
+            var mock = document.getElementById('card-mock');
+            if (flipped) {
+                mock.classList.add('credit-card-mock--flipped');
+            } else {
+                mock.classList.remove('credit-card-mock--flipped');
+            }
+        };
+
+        // Kredi Kartı Ödeme Tamamlama
+        window.processCCPayment = function(e) {
+            e.preventDefault();
+
+            var ccNum = document.getElementById('cc-num').value.replace(/\s+/g, '');
+            if (ccNum.length < 16) {
+                alert('Lütfen geçerli bir kredi kartı numarası girin.');
+                return;
+            }
+
+            showLoader('Ödeme Doğrulanıyor...');
+
+            setTimeout(function() {
+                setLoaderText('Sipariş Oluşturuluyor...');
+                setTimeout(function() {
+                    completeCheckout('Kredi Kartı');
+                }, 1200);
+            }, 1500);
+        };
+
+        // Havale Ödeme Tamamlama
+        window.processEFTPayment = function() {
+            showLoader('Siparişiniz Kaydediliyor...');
+            setTimeout(function() {
+                completeCheckout('Havale / EFT');
+            }, 1500);
+        };
+
+        function showLoader(text) {
+            loaderText.textContent = text;
+            overlayLoader.style.display = 'flex';
+        }
+        function setLoaderText(text) {
+            loaderText.textContent = text;
+        }
+        function hideLoader() {
+            overlayLoader.style.display = 'none';
+        }
+
+        // Siparişi tamamlayan ortak fonksiyon
+        function completeCheckout(method) {
+            var cart = JSON.parse(localStorage.getItem('otoparca_cart')) || [];
+            if (cart.length === 0) return;
+
+            // Mock siparişi auth.js kullanarak kaydet
+            var user = window.OTO_AUTH.getUser();
+            if (user) {
+                // auth.js'teki mock order fonksiyonunu çağır
+                var order = window.OTO_AUTH.addMockOrder(cart, cartTotal);
+
+                // Sepeti temizle
+                localStorage.removeItem('otoparca_cart');
+
+                // Rozeti güncelle
+                if (window.Cart && typeof window.Cart.updateBadge === 'function') {
+                    window.Cart.updateBadge();
+                } else {
+                    document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = '0'; });
+                }
+
+                hideLoader();
+
+                // Başarı ekranını göster
+                document.getElementById('checkout-grid').style.display = 'none';
+                document.getElementById('success-order-id').textContent = order.id;
+                document.getElementById('checkout-success-container').style.display = 'block';
+
+                if (typeof window.showToast === 'function') {
+                    window.showToast('🎉 Siparişiniz başarıyla alındı!', 'success');
+                }
+            } else {
+                hideLoader();
+                alert('Hata: Kullanıcı oturumu bulunamadı.');
+                window.location.reload();
+            }
+        }
+
+        /* ---------- Sipariş Özeti Render ---------- */
+        function renderSummary(cart) {
+            var html = '';
+            var subtotal = 0;
+
+            cart.forEach(function(item) {
+                var total = item.price * item.qty;
+                subtotal += total;
+
+                html +=
+                    '<div class="summary-item">' +
+                        '<div>' +
+                            '<span class="summary-item__name" title="' + item.name + '">' + item.name + '</span>' +
+                            '<small style="display:block;color:var(--color-text-muted);">' + item.brand + ' · ' + item.qty + ' adet</small>' +
+                        '</div>' +
+                        '<strong>' + total.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺</strong>' +
+                    '</div>';
+            });
+
+            checkoutSummaryItems.innerHTML = html;
+            chkSubtotal.textContent = subtotal.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺';
+
+            // İndirim veya kupon varsa (otoparca_coupon veya benzeri bir mantıkla çalışıyor olabilir)
+            // Biz basitçe ara toplamı alıp varsa indirimi hesaplıyoruz.
+            // Sepet sayfasından kupon verisini okumak için localStorage kupon kontrolü yapabiliriz.
+            // Ama kupon cart.js'te local de olabilir. Eğer indirim yoksa sıfır yapıyoruz.
+            cartTotal = subtotal;
+            chkTotalPrice.textContent = cartTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺';
+        }
+
+        // Sayfa Başlangıcı
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', checkState);
+        } else {
+            checkState();
+        }
+    </script>
+</body>
+</html>

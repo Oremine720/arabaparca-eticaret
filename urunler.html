@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OtoParça ürün kataloğu - Araç markası, fiyat aralığı ve parça türüne göre binlerce yedek parçayı filtreleyerek keşfedin.">
+    <meta name="theme-color" content="#0d0f12">
+    <title>Ürünler | OtoParça</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============================= HEADER (ortak) ============================= -->
+    <header class="header">
+        <div class="header__inner container">
+            <a href="index.html" class="logo" aria-label="OtoParça Ana Sayfa">
+                <svg class="logo__mark" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+            </a>
+
+            <form class="search" role="search" action="urunler.html" method="get">
+                <input class="search__input" type="search" name="q" placeholder="Marka, parça veya OEM numarası ara..." aria-label="Ürün ara">
+                <button class="search__btn" type="submit" aria-label="Aramayı başlat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                        <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+
+            <nav class="nav" id="primary-nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Ana Sayfa</a></li>
+                    <li><a href="urunler.html" class="nav__link nav__link--active">Ürünler</a></li>
+                    <li><a href="index.html#kategoriler" class="nav__link">Kategoriler</a></li>
+                    <li><a href="index.html#firsatlar" class="nav__link">Fırsatlar</a></li>
+                </ul>
+            </nav>
+
+            <a href="sepet.html" class="cart-icon" aria-label="Sepetim">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="9" cy="20" r="1.6" fill="currentColor"/>
+                    <circle cx="18" cy="20" r="1.6" fill="currentColor"/>
+                </svg>
+                <span class="cart-icon__badge" data-cart-count>0</span>
+            </a>
+
+            <div id="auth-btn"></div>
+
+            <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat" aria-controls="primary-nav" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================= SAYFA BAŞLIĞI (görselli) ============================= -->
+    <section class="page-head page-head--media" style="background-image:url('assets/images/tool-wall.jpg')">
+        <div class="page-head__scrim"></div>
+        <div class="container page-head__inner">
+            <nav class="breadcrumb" aria-label="Sayfa yolu">
+                <a href="index.html">Ana Sayfa</a>
+                <span aria-hidden="true">/</span>
+                <span class="breadcrumb__current">Ürünler</span>
+            </nav>
+            <h1 class="page-head__title">Tüm Ürünler</h1>
+            <p class="page-head__sub">Aradığın parçayı marka, tür ve fiyata göre filtrele.</p>
+        </div>
+    </section>
+
+    <!-- ============================= KATALOG (Sidebar + Ürün Grid) ============================= -->
+    <main class="catalog container">
+
+        <!-- Mobilde filtre panelini açan buton -->
+        <button class="filter-toggle" id="filter-toggle" type="button" aria-controls="filter-sidebar" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Filtrele
+        </button>
+
+        <!-- ---------- Filtreleme Kenar Çubuğu ---------- -->
+        <aside class="filters" id="filter-sidebar" aria-label="Ürün filtreleri">
+            <form class="filters__form">
+                <div class="filters__header">
+                    <h2 class="filters__title">Filtreler</h2>
+                    <button class="filters__close" id="filter-close" type="button" aria-label="Filtreleri kapat">&times;</button>
+                </div>
+
+                <!-- Araç Markası -->
+                <div class="filter-group">
+                    <h3 class="filter-group__title">Araç Markası</h3>
+                    <ul class="filter-group__list">
+                        <li><label class="check"><input type="checkbox" name="marka" value="bmw"><span class="check__box"></span>BMW</label></li>
+                        <li><label class="check"><input type="checkbox" name="marka" value="mercedes"><span class="check__box"></span>Mercedes-Benz</label></li>
+                        <li><label class="check"><input type="checkbox" name="marka" value="volkswagen"><span class="check__box"></span>Volkswagen</label></li>
+                        <li><label class="check"><input type="checkbox" name="marka" value="ford"><span class="check__box"></span>Ford</label></li>
+                        <li><label class="check"><input type="checkbox" name="marka" value="renault"><span class="check__box"></span>Renault</label></li>
+                        <li><label class="check"><input type="checkbox" name="marka" value="toyota"><span class="check__box"></span>Toyota</label></li>
+                    </ul>
+                </div>
+
+                <!-- Fiyat Aralığı -->
+                <div class="filter-group">
+                    <h3 class="filter-group__title">Fiyat Aralığı</h3>
+                    <div class="price-range">
+                        <input class="price-range__slider" type="range" id="price-slider" min="0" max="3000" step="50" value="3000" aria-label="Maksimum fiyat">
+                        <div class="price-range__values">
+                            <span>0 ₺</span>
+                            <span>En fazla: <strong id="price-output">3.000 ₺</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parça Türü -->
+                <div class="filter-group">
+                    <h3 class="filter-group__title">Parça Türü</h3>
+                    <ul class="filter-group__list">
+                        <li><label class="check"><input type="checkbox" name="tur" value="motor"><span class="check__box"></span>Motor Parçaları</label></li>
+                        <li><label class="check"><input type="checkbox" name="tur" value="fren"><span class="check__box"></span>Fren Sistemleri</label></li>
+                        <li><label class="check"><input type="checkbox" name="tur" value="suspansiyon"><span class="check__box"></span>Süspansiyon</label></li>
+                        <li><label class="check"><input type="checkbox" name="tur" value="aydinlatma"><span class="check__box"></span>Aydınlatma</label></li>
+                        <li><label class="check"><input type="checkbox" name="tur" value="filtre"><span class="check__box"></span>Filtre &amp; Yağ</label></li>
+                        <li><label class="check"><input type="checkbox" name="tur" value="elektrik"><span class="check__box"></span>Elektrik &amp; Akü</label></li>
+                    </ul>
+                </div>
+
+                <div class="filters__actions">
+                    <button type="reset" class="btn btn--ghost btn--block">Filtreleri Temizle</button>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Mobil filtre paneli açıkken arka plan örtüsü -->
+        <div class="filter-overlay" id="filter-overlay" hidden></div>
+
+        <!-- ---------- Ürün Listeleme Alanı ---------- -->
+        <section class="catalog__main" aria-label="Ürün listesi">
+            <div class="catalog__toolbar">
+                <p class="catalog__count"><strong>0</strong> ürün listeleniyor</p>
+                <label class="sort">
+                    <span>Sırala:</span>
+                    <select class="sort__select" aria-label="Sıralama ölçütü">
+                        <option value="populer">Önerilen</option>
+                        <option value="artan">Fiyat: Düşükten Yükseğe</option>
+                        <option value="azalan">Fiyat: Yüksekten Düşüğe</option>
+                        <option value="yeni">En Yeniler</option>
+                    </select>
+                </label>
+            </div>
+
+            <!-- Ürünler products.js tarafından doldurulur -->
+            <div class="products products--catalog" id="catalog-grid"></div>
+        </section>
+    </main>
+
+    <!-- ============================= FOOTER (ortak) ============================= -->
+    <footer class="footer">
+        <div class="footer__top container">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="logo logo--light">
+                    <svg class="logo__mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                    </svg>
+                    <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+                </a>
+                <p class="footer__about">Türkiye'nin güvenilir araba yedek parça platformu. Orijinal ve yan sanayi ürünler, uzman destek ve hızlı teslimat.</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Kurumsal</h4>
+                <ul class="footer__links">
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="hakkimizda.html?tab=magazalar">Mağazalarımız</a></li>
+                    <li><a href="hakkimizda.html?tab=kariyer">Kariyer</a></li>
+                    <li><a href="hakkimizda.html?tab=bayilik">Bayilik</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Müşteri Hizmetleri</h4>
+                <ul class="footer__links">
+                    <li><a href="musteri.html">Sipariş Takibi</a></li>
+                    <li><a href="musteri.html?tab=iade">İade &amp; Değişim</a></li>
+                    <li><a href="musteri.html?tab=kargo">Kargo Bilgileri</a></li>
+                    <li><a href="musteri.html?tab=sss">Sıkça Sorulan Sorular</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col footer__col--news">
+                <h4 class="footer__heading">E-Bülten</h4>
+                <p class="footer__news-text">Kampanya ve indirimlerden ilk sen haberdar ol.</p>
+                <form class="newsletter" action="#" method="post">
+                    <input class="newsletter__input" type="email" name="email" placeholder="E-posta adresin" aria-label="E-posta adresi" required>
+                    <button class="btn btn--primary" type="submit">Abone Ol</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <div class="footer__bottom-inner container">
+                <p class="footer__copy">© 2026 OtoParça. Tüm hakları saklıdır.</p>
+                <div class="footer__payments" aria-label="Kabul edilen ödeme yöntemleri">
+                    <span class="pay-chip">VISA</span>
+                    <span class="pay-chip">Mastercard</span>
+                    <span class="pay-chip">Troy</span>
+                    <span class="pay-chip">Havale</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Sayfanın başına dön">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

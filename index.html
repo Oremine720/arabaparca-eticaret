@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OtoParça - Otomobil tutkunları ve tamirciler için güvenilir, hızlı ve geniş ürün yelpazeli araba yedek parça e-ticaret platformu.">
+    <meta name="theme-color" content="#0d0f12">
+    <title>OtoParça | Güvenilir Araba Yedek Parça Mağazası</title>
+
+    <!-- Open Graph / sosyal paylaşım -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="OtoParça | Güvenilir Araba Yedek Parça Mağazası">
+    <meta property="og:description" content="Motordan frene, süspansiyondan aydınlatmaya binlerce orijinal ve yan sanayi yedek parça.">
+    <meta property="og:image" content="assets/images/car-mclaren.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+    <!-- Google Fonts: Montserrat (başlıklar) + Inter (gövde) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============================= HEADER (Sticky / Tüm sayfalarda ortak) ============================= -->
+    <header class="header">
+        <div class="header__inner container">
+            <!-- Logo -->
+            <a href="index.html" class="logo" aria-label="OtoParça Ana Sayfa">
+                <svg class="logo__mark" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+            </a>
+
+            <!-- Arama Çubuğu -->
+            <form class="search" role="search" action="urunler.html" method="get">
+                <input class="search__input" type="search" name="q" placeholder="Marka, parça veya OEM numarası ara..." aria-label="Ürün ara">
+                <button class="search__btn" type="submit" aria-label="Aramayı başlat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                        <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Navigasyon + Sepet -->
+            <nav class="nav" id="primary-nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link nav__link--active">Ana Sayfa</a></li>
+                    <li><a href="urunler.html" class="nav__link">Ürünler</a></li>
+                    <li><a href="#kategoriler" class="nav__link">Kategoriler</a></li>
+                    <li><a href="#firsatlar" class="nav__link">Fırsatlar</a></li>
+                </ul>
+            </nav>
+
+            <a href="sepet.html" class="cart-icon" aria-label="Sepetim">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="9" cy="20" r="1.6" fill="currentColor"/>
+                    <circle cx="18" cy="20" r="1.6" fill="currentColor"/>
+                </svg>
+                <span class="cart-icon__badge" data-cart-count>0</span>
+            </a>
+
+            <div id="auth-btn"></div>
+
+            <!-- Mobil hamburger menü butonu -->
+            <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat" aria-controls="primary-nav" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ============================= HERO SECTION (gerçek araç görseli) ============================= -->
+        <section class="hero">
+            <div class="hero__bg" style="background-image:url('assets/images/car-hero.jpg')"></div>
+            <div class="hero__scrim"></div>
+            <div class="hero__content container">
+                <p class="hero__eyebrow">10.000+ Orijinal &amp; Yan Sanayi Ürün</p>
+                <h1 class="hero__title">Aracının İhtiyacı Olan<br><span class="hero__title-accent">Her Parça</span> Burada</h1>
+                <p class="hero__subtitle">Motordan frene, süspansiyondan aydınlatmaya kadar binlerce yedek parça; hızlı kargo ve güvenli ödeme garantisiyle kapında.</p>
+                <div class="hero__actions">
+                    <a href="urunler.html" class="btn btn--primary btn--lg">Parçaları Keşfet</a>
+                    <a href="#kategoriler" class="btn btn--ghost btn--lg">Kategorilere Göz At</a>
+                </div>
+                <ul class="hero__stats">
+                    <li><strong>10K+</strong><span>Ürün Çeşidi</span></li>
+                    <li><strong>250+</strong><span>Marka</span></li>
+                    <li><strong>4.8/5</strong><span>Müşteri Puanı</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Güven Şeridi -->
+        <section class="trust-bar">
+            <div class="trust-bar__inner container">
+                <div class="trust-bar__item">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div><strong>Orijinal Ürün</strong><span>%100 garantili parçalar</span></div>
+                </div>
+                <div class="trust-bar__item">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M1 6h12v9H1zM13 9h5l3 3v3h-8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>
+                    <div><strong>Hızlı Kargo</strong><span>Aynı gün gönderim</span></div>
+                </div>
+                <div class="trust-bar__item">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2 10h20" stroke="currentColor" stroke-width="1.6"/></svg>
+                    <div><strong>Güvenli Ödeme</strong><span>256-bit SSL koruması</span></div>
+                </div>
+                <div class="trust-bar__item">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 1 1 9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m3 12-2-2m2 2 2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div><strong>Kolay İade</strong><span>14 gün koşulsuz iade</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= POPÜLER KATEGORİLER ============================= -->
+        <section class="section" id="kategoriler">
+            <div class="container">
+                <header class="section__head reveal">
+                    <h2 class="section__title">Popüler Kategoriler</h2>
+                    <p class="section__subtitle">İhtiyacın olan parçayı kategorisinden hızlıca bul.</p>
+                </header>
+
+                <div class="categories">
+                    <a href="urunler.html?kategori=motor" class="category-card reveal">
+                        <span class="category-card__icon">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9h2V7h4v2h3l2 2h3v5h-3l-2 2H7v-2H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 7V4h4v3" stroke="currentColor" stroke-width="1.6"/></svg>
+                        </span>
+                        <h3 class="category-card__title">Motor</h3>
+                        <span class="category-card__count">1.240 ürün</span>
+                    </a>
+                    <a href="urunler.html?kategori=fren" class="category-card reveal">
+                        <span class="category-card__icon">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3 class="category-card__title">Fren Sistemleri</h3>
+                        <span class="category-card__count">860 ürün</span>
+                    </a>
+                    <a href="urunler.html?kategori=suspansiyon" class="category-card reveal">
+                        <span class="category-card__icon">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 6h6M9 18h6M10 6c0 2-2 2-2 4s2 2 2 4M14 6c0 2 2 2 2 4s-2 2-2 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3 class="category-card__title">Süspansiyon</h3>
+                        <span class="category-card__count">540 ürün</span>
+                    </a>
+                    <a href="urunler.html?kategori=aydinlatma" class="category-card reveal">
+                        <span class="category-card__icon">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18h6M10 21h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.5 1 .5 1.6h6c0-.6 0-1.2.5-1.6A6 6 0 0 0 12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h3 class="category-card__title">Aydınlatma</h3>
+                        <span class="category-card__count">720 ürün</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= ARACINA GÖRE PARÇA BUL (gerçek görseller) ============================= -->
+        <section class="section section--alt" id="araclar">
+            <div class="container">
+                <header class="section__head reveal">
+                    <h2 class="section__title">Aracına Göre Parça Bul</h2>
+                    <p class="section__subtitle">Segmentini seç, sana uygun parçalara saniyeler içinde ulaş.</p>
+                </header>
+
+                <div class="vehicles">
+                    <a href="urunler.html" class="vehicle-card reveal">
+                        <img src="assets/images/car-amg.jpg" alt="Spor otomobil" loading="lazy">
+                        <div class="vehicle-card__overlay">
+                            <h3>Spor &amp; Performans</h3>
+                            <span>Yüksek performans parçaları →</span>
+                        </div>
+                    </a>
+                    <a href="urunler.html" class="vehicle-card reveal">
+                        <img src="assets/images/car-porsche.jpg" alt="Sedan otomobil" loading="lazy">
+                        <div class="vehicle-card__overlay">
+                            <h3>Sedan &amp; Konfor</h3>
+                            <span>Konfor &amp; bakım ürünleri →</span>
+                        </div>
+                    </a>
+                    <a href="urunler.html" class="vehicle-card reveal">
+                        <img src="assets/images/car-audi.jpg" alt="SUV otomobil" loading="lazy">
+                        <div class="vehicle-card__overlay">
+                            <h3>SUV &amp; 4x4</h3>
+                            <span>Dayanıklı parçalar →</span>
+                        </div>
+                    </a>
+                    <a href="urunler.html" class="vehicle-card reveal">
+                        <img src="assets/images/garage-classic.jpg" alt="Klasik otomobil" loading="lazy">
+                        <div class="vehicle-card__overlay">
+                            <h3>Klasik &amp; Restorasyon</h3>
+                            <span>Nostaljik parça arşivi →</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= GÜNÜN FIRSATLARI (dinamik - products.js) ============================= -->
+        <section class="section" id="firsatlar">
+            <div class="container">
+                <header class="section__head reveal">
+                    <h2 class="section__title">Günün Fırsatları</h2>
+                    <p class="section__subtitle">Sınırlı sayıda, indirimli fiyatlarla.</p>
+                </header>
+
+                <!-- Kartlar products.js tarafından doldurulur -->
+                <div class="products" id="featured-grid"></div>
+
+                <div class="section__cta reveal">
+                    <a href="urunler.html" class="btn btn--ghost btn--lg">Tüm Ürünleri Gör</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= NEDEN OTOPARÇA? (görsel bant) ============================= -->
+        <section class="section section--alt">
+            <div class="container why">
+                <div class="why__media reveal">
+                    <img class="why__img why__img--1" src="assets/images/service-mechanic.jpg" alt="Servis uzmanı çalışıyor" loading="lazy">
+                    <img class="why__img why__img--2" src="assets/images/engine-repair.jpg" alt="Motor onarımı" loading="lazy">
+                    <span class="why__badge">15+ yıl<br><small>sektör tecrübesi</small></span>
+                </div>
+                <div class="why__content reveal">
+                    <h2 class="section__title section__title--left">Neden OtoParça?</h2>
+                    <p class="why__lead">Sadece parça satmıyoruz; aracın için doğru çözümü, uzman desteğiyle birlikte sunuyoruz.</p>
+                    <ul class="why__list">
+                        <li>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>
+                            <div><strong>Doğrulanmış Uyumluluk</strong><p>Her parçanın aracınla uyumunu sipariş öncesi netleştiriyoruz.</p></div>
+                        </li>
+                        <li>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z" stroke="currentColor" stroke-width="1.6"/></svg>
+                            <div><strong>Orijinal &amp; Garantili</strong><p>Yetkili distribütörlerden tedarik, faturalı ve garantili ürünler.</p></div>
+                        </li>
+                        <li>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>
+                            <div><strong>Uzman Desteği</strong><p>Tamirci kadromuz parça seçiminde sana ücretsiz danışmanlık verir.</p></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= İSTATİSTİK BANDI (arka plan görseli) ============================= -->
+        <section class="stats" style="background-image:url('assets/images/engine-bw.jpg')">
+            <div class="stats__scrim"></div>
+            <div class="container stats__inner">
+                <div class="stat reveal"><strong>120.000+</strong><span>Mutlu Müşteri</span></div>
+                <div class="stat reveal"><strong>10.000+</strong><span>Stokta Ürün</span></div>
+                <div class="stat reveal"><strong>81</strong><span>İle Teslimat</span></div>
+                <div class="stat reveal"><strong>%99,2</strong><span>Zamanında Kargo</span></div>
+            </div>
+        </section>
+
+        <!-- ============================= KAMPANYA CTA (görsel bant) ============================= -->
+        <section class="section">
+            <div class="container">
+                <div class="promo reveal" style="background-image:url('assets/images/oil-pour.jpg')">
+                    <div class="promo__scrim"></div>
+                    <div class="promo__content">
+                        <span class="promo__eyebrow">Periyodik Bakım Paketi</span>
+                        <h2 class="promo__title">Yağ + Filtre Setinde<br>%25'e Varan İndirim</h2>
+                        <p class="promo__text">Motor yağı, yağ filtresi ve hava filtresini birlikte al, bakım maliyetini düşür.</p>
+                        <a href="urunler.html?kategori=filtre" class="btn btn--primary btn--lg">Bakım Ürünlerine Git</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= BAKIM REHBERİ (mini blog) ============================= -->
+        <section class="section section--alt">
+            <div class="container">
+                <header class="section__head reveal">
+                    <h2 class="section__title">Bakım Rehberi</h2>
+                    <p class="section__subtitle">Aracını daha iyi tanı, doğru zamanda doğru bakımı yap.</p>
+                </header>
+
+                <div class="guides">
+                    <article class="guide-card reveal">
+                        <div class="guide-card__media"><img src="assets/images/oil-change.jpg" alt="Yağ değişimi" loading="lazy"></div>
+                        <div class="guide-card__body">
+                            <span class="guide-card__tag">Motor</span>
+                            <h3>Doğru Motor Yağı Nasıl Seçilir?</h3>
+                            <p>Viskozite, standartlar ve aracına uygun yağı seçmenin pratik yolları.</p>
+                            <a href="blog.html#motor-yagi" class="guide-card__more">Devamını oku →</a>
+                        </div>
+                    </article>
+                    <article class="guide-card reveal">
+                        <div class="guide-card__media"><img src="assets/images/engine-belt.jpg" alt="Triger kayışı" loading="lazy"></div>
+                        <div class="guide-card__body">
+                            <span class="guide-card__tag">Aktarma</span>
+                            <h3>Triger Kayışı Ne Zaman Değişir?</h3>
+                            <p>Değişim aralıkları ve gecikmenin motora vereceği zararlar.</p>
+                            <a href="blog.html#triger-kayisi" class="guide-card__more">Devamını oku →</a>
+                        </div>
+                    </article>
+                    <article class="guide-card reveal">
+                        <div class="guide-card__media"><img src="assets/images/mechanic-tools.jpg" alt="Fren bakımı" loading="lazy"></div>
+                        <div class="guide-card__body">
+                            <span class="guide-card__tag">Fren</span>
+                            <h3>Fren Bakımında 5 Altın Kural</h3>
+                            <p>Balata ve disk ömrünü uzatan, güvenliğini artıran ipuçları.</p>
+                            <a href="blog.html#fren-bakimi" class="guide-card__more">Devamını oku →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= MARKA ŞERİDİ ============================= -->
+        <section class="section brands-section">
+            <div class="container">
+                <header class="section__head reveal">
+                    <h2 class="section__title">Çalıştığımız Markalar</h2>
+                    <p class="section__subtitle">Sektörün öncü üreticilerinden orijinal ürünler.</p>
+                </header>
+                <div class="brands reveal">
+                    <span class="brand-chip">BOSCH</span>
+                    <span class="brand-chip">BREMBO</span>
+                    <span class="brand-chip">MANN-FILTER</span>
+                    <span class="brand-chip">NGK</span>
+                    <span class="brand-chip">MONROE</span>
+                    <span class="brand-chip">CASTROL</span>
+                    <span class="brand-chip">CONTINENTAL</span>
+                    <span class="brand-chip">VARTA</span>
+                    <span class="brand-chip">SACHS</span>
+                    <span class="brand-chip">PHILIPS</span>
+                    <span class="brand-chip">HELLA</span>
+                    <span class="brand-chip">FEBI</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================= FOOTER ============================= -->
+    <footer class="footer">
+        <div class="footer__top container">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="logo logo--light">
+                    <svg class="logo__mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                    </svg>
+                    <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+                </a>
+                <p class="footer__about">Türkiye'nin güvenilir araba yedek parça platformu. Orijinal ve yan sanayi ürünler, uzman destek ve hızlı teslimat.</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="#" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Kurumsal</h4>
+                <ul class="footer__links">
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="hakkimizda.html?tab=magazalar">Mağazalarımız</a></li>
+                    <li><a href="hakkimizda.html?tab=kariyer">Kariyer</a></li>
+                    <li><a href="hakkimizda.html?tab=bayilik">Bayilik</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Müşteri Hizmetleri</h4>
+                <ul class="footer__links">
+                    <li><a href="musteri.html">Sipariş Takibi</a></li>
+                    <li><a href="musteri.html?tab=iade">İade &amp; Değişim</a></li>
+                    <li><a href="musteri.html?tab=kargo">Kargo Bilgileri</a></li>
+                    <li><a href="musteri.html?tab=sss">Sıkça Sorulan Sorular</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col footer__col--news">
+                <h4 class="footer__heading">E-Bülten</h4>
+                <p class="footer__news-text">Kampanya ve indirimlerden ilk sen haberdar ol.</p>
+                <form class="newsletter" action="#" method="post">
+                    <input class="newsletter__input" type="email" name="email" placeholder="E-posta adresin" aria-label="E-posta adresi" required>
+                    <button class="btn btn--primary" type="submit">Abone Ol</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <div class="footer__bottom-inner container">
+                <p class="footer__copy">© 2026 OtoParça. Tüm hakları saklıdır.</p>
+                <div class="footer__payments" aria-label="Kabul edilen ödeme yöntemleri">
+                    <span class="pay-chip">VISA</span>
+                    <span class="pay-chip">Mastercard</span>
+                    <span class="pay-chip">Troy</span>
+                    <span class="pay-chip">Havale</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Yukarı çık butonu -->
+    <button class="back-to-top" id="back-to-top" aria-label="Sayfanın başına dön">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <!-- Toast bildirim kabı -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scriptler -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

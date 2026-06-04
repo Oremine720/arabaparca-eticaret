@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OtoParça hakkında bilgi edinin. Hikayemiz, mağazalarımız, kariyer fırsatları ve bayilik başvurusu.">
+    <meta name="theme-color" content="#0d0f12">
+    <title>Hakkımızda | OtoParça</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .info-page { max-width: 860px; margin-inline: auto; padding-block: 56px; }
+        .info-section { margin-bottom: 64px; }
+        .info-section h2 {
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            font-weight: 700;
+            margin-bottom: 6px;
+            padding-bottom: 14px;
+            border-bottom: 3px solid var(--color-accent);
+            display: inline-block;
+        }
+        .info-section p { color: var(--color-text-muted); line-height: 1.9; margin-top: 16px; margin-bottom: 14px; }
+        .info-section strong { color: var(--color-text); }
+
+        /* Sayaçlar */
+        .counters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 32px 0; }
+        .counter-box {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 24px 16px;
+            text-align: center;
+        }
+        .counter-box strong { display: block; font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--color-accent); }
+        .counter-box span { font-size: 0.82rem; color: var(--color-text-muted); margin-top: 4px; display: block; }
+
+        /* Değerler */
+        .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 28px 0; }
+        .value-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: border-color var(--transition), transform var(--transition);
+        }
+        .value-card:hover { border-color: var(--color-accent); transform: translateY(-4px); }
+        .value-card svg { color: var(--color-accent); margin-bottom: 12px; }
+        .value-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+        .value-card p { font-size: 0.88rem; color: var(--color-text-muted); margin: 0; }
+
+        /* Mağazalar */
+        .stores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 28px 0; }
+        .store-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+        .store-card h3 { font-size: 1.05rem; margin-bottom: 12px; color: var(--color-text); }
+        .store-card p { font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 6px; line-height: 1.5; }
+        .store-card .store-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: rgba(33,169,87,0.12);
+            color: var(--color-success);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        /* Kariyer */
+        .jobs { display: flex; flex-direction: column; gap: 16px; margin: 28px 0; }
+        .job-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: border-color var(--transition);
+        }
+        .job-card:hover { border-color: var(--color-accent); }
+        .job-card__title { font-weight: 600; font-size: 1rem; }
+        .job-card__meta { font-size: 0.82rem; color: var(--color-text-muted); margin-top: 4px; }
+        .job-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(45,125,255,0.12);
+            color: var(--color-blue);
+            white-space: nowrap;
+        }
+
+        /* Bayilik form */
+        .dealer-form {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-top: 28px;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: var(--color-surface-2);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            padding: 11px 14px;
+            color: var(--color-text);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color var(--transition);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--color-accent); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group select option { background: var(--color-surface-2); }
+
+        /* Tabs */
+        .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--color-border); margin-bottom: 32px; }
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            color: var(--color-text-muted);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            transition: color var(--transition), border-color var(--transition);
+            cursor: pointer;
+        }
+        .tab-btn.active,
+        .tab-btn:hover { color: var(--color-text); border-bottom-color: var(--color-accent); }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        @media (max-width: 700px) {
+            .counters { grid-template-columns: repeat(2, 1fr); }
+            .values { grid-template-columns: 1fr; }
+            .stores { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .tabs { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header__inner container">
+            <a href="index.html" class="logo" aria-label="OtoParça Ana Sayfa">
+                <svg class="logo__mark" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+            </a>
+            <form class="search" role="search" action="urunler.html" method="get">
+                <input class="search__input" type="search" name="q" placeholder="Marka, parça veya OEM numarası ara..." aria-label="Ürün ara">
+                <button class="search__btn" type="submit" aria-label="Aramayı başlat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+            </form>
+            <nav class="nav" id="primary-nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Ana Sayfa</a></li>
+                    <li><a href="urunler.html" class="nav__link">Ürünler</a></li>
+                    <li><a href="blog.html" class="nav__link">Bakım Rehberi</a></li>
+                    <li><a href="hakkimizda.html" class="nav__link nav__link--active">Hakkımızda</a></li>
+                </ul>
+            </nav>
+            <a href="sepet.html" class="cart-icon" aria-label="Sepetim">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="18" cy="20" r="1.6" fill="currentColor"/></svg>
+                <span class="cart-icon__badge" data-cart-count>0</span>
+            </a>
+
+            <div id="auth-btn"></div>
+            <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat" aria-controls="primary-nav" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- SAYFA BAŞLIĞI -->
+    <section class="page-head page-head--media" style="background-image:url('assets/images/team.jpg')">
+        <div class="page-head__scrim"></div>
+        <div class="container page-head__inner">
+            <nav class="breadcrumb" aria-label="Sayfa yolu">
+                <a href="index.html">Ana Sayfa</a>
+                <span aria-hidden="true">/</span>
+                <span class="breadcrumb__current" id="tab-breadcrumb">Hakkımızda</span>
+            </nav>
+            <h1 class="page-head__title" id="page-main-title">Kurumsal</h1>
+        </div>
+    </section>
+
+    <!-- İÇERİK -->
+    <main class="container info-page">
+
+        <!-- Sekmeler -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="hakkimizda" onclick="switchTab('hakkimizda', 'Hakkımızda', this)">Hakkımızda</button>
+            <button class="tab-btn" data-tab="magazalar" onclick="switchTab('magazalar', 'Mağazalarımız', this)">Mağazalarımız</button>
+            <button class="tab-btn" data-tab="kariyer" onclick="switchTab('kariyer', 'Kariyer', this)">Kariyer</button>
+            <button class="tab-btn" data-tab="bayilik" onclick="switchTab('bayilik', 'Bayilik', this)">Bayilik</button>
+        </div>
+
+        <!-- HAKKIMIZDA -->
+        <div class="tab-panel active" id="tab-hakkimizda">
+            <div class="info-section">
+                <h2>Bizi Tanıyın</h2>
+                <p>OtoParça, 2009 yılında İstanbul'da küçük bir garaj atölyesi olarak başladı. Bugün Türkiye'nin 7 şehrinde 12 mağazası ve <strong>120.000'den fazla mutlu müşterisi</strong> olan lider otomotiv yedek parça platformuna dönüştü.</p>
+                <p>Amacımız basit: Araç sahiplerine ve tamircilere <strong>orijinal, garantili ve uygun fiyatlı</strong> yedek parçaları güvenle sunmak. Her parçayı yetkili distribütörlerden temin eder, her siparişi faturalı ve garantili göndeririz.</p>
+                <p>Müşteri memnuniyeti odaklı yaklaşımımız, <strong>4.8/5 ortalama puan</strong> ve %99.2 zamanında teslimat oranımızla kendini kanıtlamıştır.</p>
+
+                <div class="counters">
+                    <div class="counter-box"><strong>15+</strong><span>Yıllık Tecrübe</span></div>
+                    <div class="counter-box"><strong>120K+</strong><span>Mutlu Müşteri</span></div>
+                    <div class="counter-box"><strong>10K+</strong><span>Stokta Ürün</span></div>
+                    <div class="counter-box"><strong>81</strong><span>İle Teslimat</span></div>
+                </div>
+
+                <h2>Değerlerimiz</h2>
+                <div class="values">
+                    <div class="value-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <h3>Güven</h3>
+                        <p>Her parça %100 orijinal. Sahte ürün satmıyoruz, satmayacağız.</p>
+                    </div>
+                    <div class="value-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <h3>Hız</h3>
+                        <p>Aynı gün kargo. 24 saatte kapınızda.</p>
+                    </div>
+                    <div class="value-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                        <h3>Uzmanlık</h3>
+                        <p>Deneyimli ekibimiz doğru parçayı seçmenize yardımcı olur.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAĞAZALAR -->
+        <div class="tab-panel" id="tab-magazalar">
+            <div class="info-section">
+                <h2>Mağazalarımız</h2>
+                <p>Türkiye'nin 7 büyük şehrinde 12 mağazamızla hizmetinizdeyiz. Tüm mağazalarımızda uzman ekibimiz sizi karşılar.</p>
+
+                <div class="stores">
+                    <div class="store-card">
+                        <span class="store-badge">● Açık</span>
+                        <h3>İstanbul – Bağcılar</h3>
+                        <p>Güneşli Sanayi Cad. No: 42, Bağcılar</p>
+                        <p>📞 0212 600 10 10</p>
+                        <p>🕐 Hafta içi 08:00 – 19:00 | Cumartesi 09:00 – 17:00</p>
+                    </div>
+                    <div class="store-card">
+                        <span class="store-badge">● Açık</span>
+                        <h3>İstanbul – Kartal</h3>
+                        <p>Orhantepe Mah. Oto Sanayi Sitesi, Kartal</p>
+                        <p>📞 0216 450 22 22</p>
+                        <p>🕐 Hafta içi 08:00 – 19:00 | Cumartesi 09:00 – 17:00</p>
+                    </div>
+                    <div class="store-card">
+                        <span class="store-badge">● Açık</span>
+                        <h3>Ankara – Ostim</h3>
+                        <p>Ostim Sanayi Sitesi 1234. Sok. No: 8, Yenimahalle</p>
+                        <p>📞 0312 385 55 55</p>
+                        <p>🕐 Hafta içi 08:00 – 18:30 | Cumartesi 09:00 – 16:00</p>
+                    </div>
+                    <div class="store-card">
+                        <span class="store-badge">● Açık</span>
+                        <h3>İzmir – Pınarbaşı</h3>
+                        <p>Pınarbaşı Oto Sanayi, 1420. Sokak No:5, Bornova</p>
+                        <p>📞 0232 461 33 33</p>
+                        <p>🕐 Hafta içi 08:30 – 18:30 | Cumartesi 09:00 – 16:00</p>
+                    </div>
+                    <div class="store-card">
+                        <span class="store-badge">● Açık</span>
+                        <h3>Bursa – Nilüfer</h3>
+                        <p>Oto Sanayi Bölgesi, Odunluk Mah., Nilüfer</p>
+                        <p>📞 0224 411 44 44</p>
+                        <p>🕐 Hafta içi 08:00 – 18:00 | Cumartesi 09:00 – 15:00</p>
+                    </div>
+                    <div class="store-card">
+                        <span class="store-badge">● Açık</span>
+                        <h3>Antalya – Kepez</h3>
+                        <p>Kepez Sanayi Sitesi 3. Blok No:17, Kepez</p>
+                        <p>📞 0242 312 66 66</p>
+                        <p>🕐 Hafta içi 08:00 – 19:00 | Cumartesi 09:00 – 17:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KARİYER -->
+        <div class="tab-panel" id="tab-kariyer">
+            <div class="info-section">
+                <h2>Kariyer</h2>
+                <p>OtoParça'da çalışmak, otomotiv sektörünün en dinamik ekibinin parçası olmak demektir. Yenilikçi, öğrenmeye açık ve müşteri odaklı bireyler arıyoruz.</p>
+
+                <div class="jobs">
+                    <div class="job-card">
+                        <div>
+                            <div class="job-card__title">Kıdemli Yazılım Geliştirici (Full Stack)</div>
+                            <div class="job-card__meta">İstanbul · Tam Zamanlı · Hibrit</div>
+                        </div>
+                        <span class="job-tag">Teknoloji</span>
+                    </div>
+                    <div class="job-card">
+                        <div>
+                            <div class="job-card__title">Ürün Yöneticisi (E-Ticaret)</div>
+                            <div class="job-card__meta">İstanbul · Tam Zamanlı · Ofis</div>
+                        </div>
+                        <span class="job-tag">Ürün</span>
+                    </div>
+                    <div class="job-card">
+                        <div>
+                            <div class="job-card__title">Müşteri Hizmetleri Uzmanı</div>
+                            <div class="job-card__meta">İstanbul / Ankara · Tam Zamanlı</div>
+                        </div>
+                        <span class="job-tag">Operasyon</span>
+                    </div>
+                    <div class="job-card">
+                        <div>
+                            <div class="job-card__title">Depo & Lojistik Uzmanı</div>
+                            <div class="job-card__meta">İstanbul Bağcılar · Tam Zamanlı</div>
+                        </div>
+                        <span class="job-tag">Lojistik</span>
+                    </div>
+                    <div class="job-card">
+                        <div>
+                            <div class="job-card__title">Dijital Pazarlama Uzmanı</div>
+                            <div class="job-card__meta">İstanbul · Tam Zamanlı · Uzaktan</div>
+                        </div>
+                        <span class="job-tag">Pazarlama</span>
+                    </div>
+                </div>
+
+                <p>Başvurmak için: <a href="mailto:kariyer@otoparca.com.tr" style="color:var(--color-accent);font-weight:600;">kariyer@otoparca.com.tr</a> adresine CV'nizi gönderin.</p>
+            </div>
+        </div>
+
+        <!-- BAYİLİK -->
+        <div class="tab-panel" id="tab-bayilik">
+            <div class="info-section">
+                <h2>Bayilik Başvurusu</h2>
+                <p>OtoParça bayi ağına katılın, bölgenizdeki müşterilere hizmet verin ve kazançlı bir iş ortaklığı kurun.</p>
+
+                <div class="values" style="margin-bottom:32px;">
+                    <div class="value-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <h3>Marka Desteği</h3>
+                        <p>Güçlü OtoParça markasıyla iş yapın, reklam ve tanıtım desteği alın.</p>
+                    </div>
+                    <div class="value-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2 10h20" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <h3>Cazip Komisyon</h3>
+                        <p>Satışlarınızdan yüksek komisyon oranlarıyla pay alın.</p>
+                    </div>
+                    <div class="value-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M1 6h12v9H1zM13 9h5l3 3v3h-8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <h3>Hızlı Teslimat</h3>
+                        <p>Merkezi depomuzdan aynı gün kargo avantajı.</p>
+                    </div>
+                </div>
+
+                <div class="dealer-form">
+                    <h3 style="margin-bottom:20px;font-size:1.1rem;">Başvuru Formu</h3>
+                    <form id="dealer-form" onsubmit="submitDealerForm(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="d-name">Ad Soyad *</label>
+                                <input type="text" id="d-name" placeholder="Adınız Soyadınız" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="d-phone">Telefon *</label>
+                                <input type="tel" id="d-phone" placeholder="05XX XXX XX XX" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="d-email">E-Posta *</label>
+                                <input type="email" id="d-email" placeholder="ornek@mail.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="d-city">Şehir *</label>
+                                <select id="d-city" required>
+                                    <option value="">Seçiniz</option>
+                                    <option>İstanbul</option><option>Ankara</option><option>İzmir</option>
+                                    <option>Bursa</option><option>Antalya</option><option>Adana</option>
+                                    <option>Gaziantep</option><option>Konya</option><option>Diğer</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label for="d-note">Ek Notlar</label>
+                                <textarea id="d-note" placeholder="Mevcut işletmeniz, deneyiminiz veya sormak istedikleriniz..."></textarea>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary btn--lg" type="submit" style="margin-top:20px;width:100%">Başvuruyu Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__top container">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="logo logo--light">
+                    <svg class="logo__mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/></svg>
+                    <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+                </a>
+                <p class="footer__about">Türkiye'nin güvenilir araba yedek parça platformu.</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__heading">Kurumsal</h4>
+                <ul class="footer__links">
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="hakkimizda.html?tab=magazalar">Mağazalarımız</a></li>
+                    <li><a href="hakkimizda.html?tab=kariyer">Kariyer</a></li>
+                    <li><a href="hakkimizda.html?tab=bayilik">Bayilik</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__heading">Müşteri Hizmetleri</h4>
+                <ul class="footer__links">
+                    <li><a href="musteri.html">Sipariş Takibi</a></li>
+                    <li><a href="musteri.html?tab=iade">İade &amp; Değişim</a></li>
+                    <li><a href="musteri.html?tab=kargo">Kargo Bilgileri</a></li>
+                    <li><a href="musteri.html?tab=sss">Sıkça Sorulan Sorular</a></li>
+                </ul>
+            </div>
+            <div class="footer__col footer__col--news">
+                <h4 class="footer__heading">E-Bülten</h4>
+                <p class="footer__news-text">Kampanya ve indirimlerden ilk sen haberdar ol.</p>
+                <form class="newsletter">
+                    <input class="newsletter__input" type="email" placeholder="E-posta adresin" required>
+                    <button class="btn btn--primary" type="submit">Abone Ol</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="footer__bottom-inner container">
+                <p class="footer__copy">© 2026 OtoParça. Tüm hakları saklıdır.</p>
+                <div class="footer__payments">
+                    <span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span>
+                    <span class="pay-chip">Troy</span><span class="pay-chip">Havale</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Sayfanın başına dön">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // URL'deki ?tab= parametresine göre sekme aç
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var tab = params.get('tab');
+            if (tab) {
+                var btn = document.querySelector('[data-tab="' + tab + '"]');
+                if (btn) { btn.click(); }
+            }
+        })();
+
+        function switchTab(tabId, label, btn) {
+            document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+            document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+            document.getElementById('tab-' + tabId).classList.add('active');
+            btn.classList.add('active');
+            document.getElementById('tab-breadcrumb').textContent = label;
+        }
+
+        function submitDealerForm(e) {
+            e.preventDefault();
+            if (typeof window.showToast === 'function') {
+                window.showToast('✅ Bayilik başvurunuz alındı! En kısa sürede sizinle iletişime geçeceğiz.', 'success');
+            }
+            document.getElementById('dealer-form').reset();
+        }
+    </script>
+</body>
+</html>

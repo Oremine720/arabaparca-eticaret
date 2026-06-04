@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OtoParça Bakım Rehberi - Motor yağı seçimi, triger kayışı değişimi, fren bakımı ve daha fazlası. Aracınızı doğru bakımla daha uzun kullanın.">
+    <meta name="theme-color" content="#0d0f12">
+    <title>Bakım Rehberi | OtoParça</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ===== Blog Sayfası Özel Stilleri ===== */
+        .blog-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 48px;
+            padding-block: 48px;
+            align-items: start;
+        }
+
+        /* Makale */
+        .blog-article {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 40px;
+            scroll-margin-top: calc(var(--header-h) + 20px);
+        }
+        .blog-article__cover {
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            object-fit: cover;
+        }
+        .blog-article__body { padding: 36px; }
+        .blog-article__tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-blue);
+            background: rgba(45, 125, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        .blog-article__title {
+            font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--color-text);
+        }
+        .blog-article__meta {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: var(--color-text-muted);
+            font-size: 0.82rem;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .blog-article__meta svg { color: var(--color-accent); }
+        .blog-article__content { color: var(--color-text-muted); line-height: 1.9; }
+        .blog-article__content h3 {
+            font-size: 1.15rem;
+            color: var(--color-text);
+            margin: 28px 0 10px;
+        }
+        .blog-article__content h3::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1em;
+            background: var(--color-accent);
+            border-radius: 2px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        .blog-article__content p { margin-bottom: 14px; }
+        .blog-article__content ul { padding-left: 20px; margin-bottom: 14px; }
+        .blog-article__content li { margin-bottom: 6px; }
+        .blog-article__content strong { color: var(--color-text); }
+
+        /* Info kutusu */
+        .blog-tip {
+            background: rgba(45, 125, 255, 0.08);
+            border-left: 4px solid var(--color-blue);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 16px 20px;
+            margin: 24px 0;
+            font-size: 0.93rem;
+            color: var(--color-text);
+        }
+        .blog-tip strong { color: var(--color-blue); }
+
+        .blog-warning {
+            background: rgba(225, 6, 0, 0.08);
+            border-left: 4px solid var(--color-accent);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 16px 20px;
+            margin: 24px 0;
+            font-size: 0.93rem;
+            color: var(--color-text);
+        }
+        .blog-warning strong { color: var(--color-accent); }
+
+        /* İçerik tablosu */
+        .blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        .blog-table th {
+            background: var(--color-surface-2);
+            color: var(--color-text);
+            padding: 12px 16px;
+            text-align: left;
+            font-family: var(--font-heading);
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+        .blog-table td {
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+        }
+        .blog-table td:first-child { color: var(--color-text); font-weight: 500; }
+        .blog-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* Numeral list */
+        .blog-steps { list-style: none; padding: 0; counter-reset: step-counter; }
+        .blog-steps li {
+            counter-increment: step-counter;
+            display: flex;
+            gap: 16px;
+            margin-bottom: 18px;
+            align-items: flex-start;
+        }
+        .blog-steps li::before {
+            content: counter(step-counter);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 32px; height: 32px;
+            background: var(--color-accent);
+            color: #fff;
+            border-radius: 50%;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .blog-steps li div strong { display: block; color: var(--color-text); margin-bottom: 3px; }
+
+        /* Kenar çubuğu */
+        .blog-sidebar { position: sticky; top: calc(var(--header-h) + 20px); }
+        .sidebar-box {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .sidebar-box h4 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .sidebar-toc { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .sidebar-toc a {
+            font-size: 0.88rem;
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color var(--transition);
+        }
+        .sidebar-toc a::before { content: '→'; color: var(--color-accent); font-weight: 700; }
+        .sidebar-toc a:hover { color: var(--color-accent); }
+
+        .sidebar-product {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .sidebar-product:last-child { border-bottom: none; }
+        .sidebar-product__icon {
+            width: 52px; height: 52px;
+            background: var(--color-surface-2);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            flex-shrink: 0;
+        }
+        .sidebar-product__info { flex: 1; }
+        .sidebar-product__name { font-size: 0.85rem; font-weight: 600; color: var(--color-text); margin-bottom: 3px; }
+        .sidebar-product__price { font-size: 0.82rem; color: var(--color-accent); font-weight: 700; }
+
+        @media (max-width: 900px) {
+            .blog-layout { grid-template-columns: 1fr; }
+            .blog-sidebar { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================= HEADER ============================= -->
+    <header class="header">
+        <div class="header__inner container">
+            <a href="index.html" class="logo" aria-label="OtoParça Ana Sayfa">
+                <svg class="logo__mark" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+            </a>
+
+            <form class="search" role="search" action="urunler.html" method="get">
+                <input class="search__input" type="search" name="q" placeholder="Marka, parça veya OEM numarası ara..." aria-label="Ürün ara">
+                <button class="search__btn" type="submit" aria-label="Aramayı başlat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                        <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+
+            <nav class="nav" id="primary-nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Ana Sayfa</a></li>
+                    <li><a href="urunler.html" class="nav__link">Ürünler</a></li>
+                    <li><a href="index.html#kategoriler" class="nav__link">Kategoriler</a></li>
+                    <li><a href="blog.html" class="nav__link nav__link--active">Bakım Rehberi</a></li>
+                </ul>
+            </nav>
+
+            <a href="sepet.html" class="cart-icon" aria-label="Sepetim">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="9" cy="20" r="1.6" fill="currentColor"/>
+                    <circle cx="18" cy="20" r="1.6" fill="currentColor"/>
+                </svg>
+                <span class="cart-icon__badge" data-cart-count>0</span>
+            </a>
+
+            <div id="auth-btn"></div>
+
+            <button class="hamburger" id="hamburger" aria-label="Menüyü aç/kapat" aria-controls="primary-nav" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sayfa başlığı -->
+    <section class="page-head page-head--media" style="background-image:url('assets/images/engine-repair.jpg')">
+        <div class="page-head__scrim"></div>
+        <div class="container page-head__inner">
+            <nav class="breadcrumb" aria-label="Sayfa yolu">
+                <a href="index.html">Ana Sayfa</a>
+                <span aria-hidden="true">/</span>
+                <span class="breadcrumb__current">Bakım Rehberi</span>
+            </nav>
+            <h1 class="page-head__title">Bakım Rehberi</h1>
+            <p class="page-head__sub">Aracını daha iyi tanı, doğru zamanda doğru bakımı yap.</p>
+        </div>
+    </section>
+
+    <!-- ============================= İÇERİK ============================= -->
+    <main class="container blog-layout">
+
+        <!-- ===== Makaleler ===== -->
+        <div class="blog-main">
+
+            <!-- ---------- Makale 1: Motor Yağı ---------- -->
+            <article class="blog-article reveal" id="motor-yagi">
+                <img class="blog-article__cover" src="assets/images/oil-change.jpg" alt="Motor yağı değişimi" loading="lazy">
+                <div class="blog-article__body">
+                    <span class="blog-article__tag">Motor</span>
+                    <h2 class="blog-article__title">Doğru Motor Yağı Nasıl Seçilir?</h2>
+                    <div class="blog-article__meta">
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            Haziran 2026
+                        </span>
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            5 dk okuma
+                        </span>
+                    </div>
+
+                    <div class="blog-article__content">
+                        <p>Motor yağı, motordaki hareketli parçalar arasındaki sürtünmeyi azaltır, ısıyı dağıtır ve korozyona karşı koruma sağlar. Yanlış viskozite veya yanlış standart bir yağ seçmek motora ciddi zarar verebilir.</p>
+
+                        <h3>Viskozite Sınıfı Nedir?</h3>
+                        <p><strong>Viskozite</strong>, yağın akışkanlığını ifade eder. Örneğin <strong>5W-30</strong> etiketinde:</p>
+                        <ul>
+                            <li><strong>5W</strong> → Soğuk havada akışkanlık (düşük sayı = daha akışkan)</li>
+                            <li><strong>30</strong> → Çalışma sıcaklığında kalınlık</li>
+                        </ul>
+                        <p>Aracınızın servis kitabında belirtilen viskoziteyi kullanmak zorunludur. Yanlış viskozite, yağ basıncını düşürür ve motor aşınmasını artırır.</p>
+
+                        <div class="blog-tip">
+                            <strong>💡 İpucu:</strong> Soğuk ve dondurucu iklimlerde daha düşük "W" değerli (örn. 0W-30) yağlar tercih edilmelidir.
+                        </div>
+
+                        <h3>Temel Yağ Standartları</h3>
+                        <table class="blog-table">
+                            <thead>
+                                <tr><th>Standart</th><th>Anlamı</th><th>Kimler için?</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>ACEA A3/B4</td><td>Yüksek performanslı yağ</td><td>Avrupa benzinli & dizel motorlar</td></tr>
+                                <tr><td>ACEA C3</td><td>Katalizör uyumlu</td><td>DPF / TWC filtreli araçlar</td></tr>
+                                <tr><td>API SN Plus</td><td>Amerikan standart</td><td>Amerikan markalı araçlar</td></tr>
+                                <tr><td>VW 504/507</td><td>Uzun değişim aralığı</td><td>VW, Audi, Seat, Skoda</td></tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Değişim Aralığı</h3>
+                        <p>Üretici tavsiyesine göre değişim aralığı farklılık gösterir. Tam sentetik yağlar genellikle <strong>15.000–20.000 km</strong>'de bir değiştirilirken, mineral yağlar <strong>5.000–7.500 km</strong>'de değiştirilmelidir.</p>
+
+                        <div class="blog-warning">
+                            <strong>⚠️ Dikkat:</strong> Uzun süreli yağ değişim gecikmesi, motor içinde çamur birikintisi oluşturur ve tamir masraflarını ciddi ölçüde artırır.
+                        </div>
+
+                        <h3>Hangi Yağı Seçmeliyim?</h3>
+                        <ul>
+                            <li>Her zaman araç servis kitabına bakın</li>
+                            <li>Katalizörü olan araçlarda "düşük küllü" (Low SAPS) yağ kullanın</li>
+                            <li>LPG dönüşümlü araçlarda özel LPG uyumlu yağ tercih edin</li>
+                            <li>Yağı değiştirirken yağ filtresini de mutlaka değiştirin</li>
+                        </ul>
+
+                        <a href="urunler.html?kategori=filtre" class="btn btn--primary" style="margin-top:20px">Motor Yağlarına Bak →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ---------- Makale 2: Triger Kayışı ---------- -->
+            <article class="blog-article reveal" id="triger-kayisi">
+                <img class="blog-article__cover" src="assets/images/engine-belt.jpg" alt="Triger kayışı" loading="lazy">
+                <div class="blog-article__body">
+                    <span class="blog-article__tag">Aktarma Organları</span>
+                    <h2 class="blog-article__title">Triger Kayışı Ne Zaman Değişir?</h2>
+                    <div class="blog-article__meta">
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            Haziran 2026
+                        </span>
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            6 dk okuma
+                        </span>
+                    </div>
+
+                    <div class="blog-article__content">
+                        <p>Triger kayışı (diş kayışı), motorun emme ve egzoz supaplarının krank miline senkronize çalışmasını sağlar. Koptuğunda motor büyük ihtimalle ciddi hasar görür.</p>
+
+                        <h3>Değişim Aralığı</h3>
+                        <p>Triger kayışı değişim aralığı markadan markaya göre büyük farklılık gösterir:</p>
+
+                        <table class="blog-table">
+                            <thead>
+                                <tr><th>Motor Tipi</th><th>Km Aralığı</th><th>Yıl Sınırı</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>VW/Audi 1.6 TDI</td><td>90.000–120.000 km</td><td>6 yıl</td></tr>
+                                <tr><td>Renault 1.5 dCi</td><td>120.000 km</td><td>5 yıl</td></tr>
+                                <tr><td>Ford 1.6 TDCi</td><td>100.000 km</td><td>6 yıl</td></tr>
+                                <tr><td>Toyota 1.6 benzin</td><td>Zincir sistemi</td><td>Yok (ömür boyu)</td></tr>
+                            </tbody>
+                        </table>
+
+                        <div class="blog-warning">
+                            <strong>⚠️ Kritik Uyarı:</strong> Değişim aralığına km veya yıl olarak hangisi önce dolarsa o esas alınır. Üstüne binilmesi motoru mahvedebilir!
+                        </div>
+
+                        <h3>Triger Seti mi, Sadece Kayış mı?</h3>
+                        <p>Profesyonellerin büyük çoğunluğu <strong>triger setini</strong> (kayış + gergi + rölanti rulmanı + su pompası) birlikte değiştirmenizi önerir. Çünkü rulmanlar ve su pompası da aynı dönemde eskir.</p>
+
+                        <h3>Değişim Adımları</h3>
+                        <ol class="blog-steps">
+                            <li>
+                                <div><strong>Motor soğuduktan sonra çalışın</strong><br>Sıcak motorla çalışmak hem tehlikeli hem de parçaları zorlar.</div>
+                            </li>
+                            <li>
+                                <div><strong>Krank milini TDC'ye (Ölü Nokta) getirin</strong><br>Yanlış hizada değişim supap hasarına yol açar.</div>
+                            </li>
+                            <li>
+                                <div><strong>Eski kayışı çıkarın, yeni seti takın</strong><br>Gergi torku servis kitabına göre ayarlanmalıdır.</div>
+                            </li>
+                            <li>
+                                <div><strong>Su pompasını da değiştirin</strong><br>Montaj açıktayken değiştirmek ileride büyük tasarruf sağlar.</div>
+                            </li>
+                            <li>
+                                <div><strong>Motor çalıştırın, sesleri dinleyin</strong><br>Anormal ses veya titreme varsa ayarı kontrol edin.</div>
+                            </li>
+                        </ol>
+
+                        <a href="urunler.html?kategori=motor" class="btn btn--primary" style="margin-top:20px">Triger Setlerine Bak →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ---------- Makale 3: Fren Bakımı ---------- -->
+            <article class="blog-article reveal" id="fren-bakimi">
+                <img class="blog-article__cover" src="assets/images/mechanic-tools.jpg" alt="Fren bakımı" loading="lazy">
+                <div class="blog-article__body">
+                    <span class="blog-article__tag">Fren Sistemleri</span>
+                    <h2 class="blog-article__title">Fren Bakımında 5 Altın Kural</h2>
+                    <div class="blog-article__meta">
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            Haziran 2026
+                        </span>
+                        <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            4 dk okuma
+                        </span>
+                    </div>
+
+                    <div class="blog-article__content">
+                        <p>Fren sistemi, aracınızın ve güvenliğinizin en kritik bileşenidir. Düzenli bakım hem ömrü uzatır hem de sizi kaza riskinden korur.</p>
+
+                        <h3>1. Balata Kalınlığını Periyodik Kontrol Edin</h3>
+                        <p>Ön balatalarda minimum kalınlık <strong>2–3 mm</strong>'dir. Altına düşüldüğünde değiştirme zorunludur. Çoğu modern balata, metal "uyarı teli" ile donanmıştır; vidalı sesten değiştirme zamanının geldiğini anlarsınız.</p>
+
+                        <h3>2. Disk Yüzeyini Gözle Kontrol Edin</h3>
+                        <p>Disklerde <strong>çatlaklar, derin çizgiler veya yüzey pürüzlülüğü</strong> varsa değiştirme kaçınılmazdır. Hafif yüzey pası (30 dakika içinde temizlenir) normaldir; ancak korozyonun derine işlemesi değiştirme gerektirir.</p>
+
+                        <div class="blog-tip">
+                            <strong>💡 İpucu:</strong> Balatayı tek taraflı değiştirmeyin. Her zaman <strong>aksın her iki tarafını</strong> birlikte değiştirin (örn. sol + sağ ön).
+                        </div>
+
+                        <h3>3. Fren Sıvısını Düzenli Değiştirin</h3>
+                        <p>Fren sıvısı (DOT 4 veya DOT 5.1) nem emer; zamanla kaynama noktası düşer. Bu durum, sert frenleme sırasında "fren vapörü" oluşturarak fren kaybına neden olur.</p>
+                        <ul>
+                            <li><strong>DOT 4:</strong> 2 yılda bir değişim önerilir</li>
+                            <li><strong>DOT 5.1:</strong> 3 yılda bir değişim önerilir</li>
+                        </ul>
+
+                        <h3>4. El Frenini Düzenli Test Edin</h3>
+                        <p>Eğimli bir yerde el frenini çekip aracın kıpırdamamasını test edin. Kablo gevşediyse servisçinize başvurun.</p>
+
+                        <h3>5. Sesi Asla Görmezden Gelmeyin</h3>
+                        <p>Frenleme sırasındaki <strong>gıcırtı, titreşim veya çekme</strong> hissi ciddi sorunlara işaret eder. Bu belirtileri geçiştirmek masrafı katlayabilir.</p>
+
+                        <div class="blog-warning">
+                            <strong>⚠️ Uyarı:</strong> Fren sistemi tamamen güvenlik bileşenidir. Şüphe duyduğunuzda mutlaka yetkili servise başvurun.
+                        </div>
+
+                        <a href="urunler.html?kategori=fren" class="btn btn--primary" style="margin-top:20px">Fren Ürünlerine Bak →</a>
+                    </div>
+                </div>
+            </article>
+
+        </div><!-- .blog-main -->
+
+        <!-- ===== Kenar Çubuğu ===== -->
+        <aside class="blog-sidebar">
+
+            <!-- İçindekiler -->
+            <div class="sidebar-box reveal">
+                <h4>İçindekiler</h4>
+                <ul class="sidebar-toc">
+                    <li><a href="#motor-yagi">Motor Yağı Seçimi</a></li>
+                    <li><a href="#triger-kayisi">Triger Kayışı Değişimi</a></li>
+                    <li><a href="#fren-bakimi">Fren Bakımı Kuralları</a></li>
+                </ul>
+            </div>
+
+            <!-- İlgili Ürünler -->
+            <div class="sidebar-box reveal">
+                <h4>İlgili Ürünler</h4>
+
+                <a href="detay.html?id=P-1006" class="sidebar-product">
+                    <div class="sidebar-product__icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M9 8h6v11a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.4"/><path d="M10 8V5h4v3M9 13h6" stroke="currentColor" stroke-width="1.4"/></svg>
+                    </div>
+                    <div class="sidebar-product__info">
+                        <div class="sidebar-product__name">Castrol EDGE 5W-30 (4L)</div>
+                        <div class="sidebar-product__price">899,00 ₺</div>
+                    </div>
+                </a>
+
+                <a href="detay.html?id=P-1007" class="sidebar-product">
+                    <div class="sidebar-product__icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="12" r="4" stroke="currentColor" stroke-width="1.4"/><circle cx="17" cy="12" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 8h9M8 16h9" stroke="currentColor" stroke-width="1.4"/></svg>
+                    </div>
+                    <div class="sidebar-product__info">
+                        <div class="sidebar-product__name">Continental Triger Seti</div>
+                        <div class="sidebar-product__price">2.150,00 ₺</div>
+                    </div>
+                </a>
+
+                <a href="detay.html?id=P-1001" class="sidebar-product">
+                    <div class="sidebar-product__icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.4"/></svg>
+                    </div>
+                    <div class="sidebar-product__info">
+                        <div class="sidebar-product__name">Bosch Ön Fren Balatası</div>
+                        <div class="sidebar-product__price">749,90 ₺</div>
+                    </div>
+                </a>
+
+                <a href="detay.html?id=P-1002" class="sidebar-product">
+                    <div class="sidebar-product__icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="7" y="4" width="10" height="16" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M7 9h10M7 15h10" stroke="currentColor" stroke-width="1.4"/></svg>
+                    </div>
+                    <div class="sidebar-product__info">
+                        <div class="sidebar-product__name">Mann-Filter Yağ Filtresi</div>
+                        <div class="sidebar-product__price">189,50 ₺</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Bülten kutusu -->
+            <div class="sidebar-box reveal">
+                <h4>Yeni Yazılardan Haberdar Ol</h4>
+                <p style="font-size:0.88rem;color:var(--color-text-muted);margin-bottom:14px;">Bakım ipuçları ve kampanyalar e-postana gelsin.</p>
+                <form class="newsletter" style="flex-direction:column;gap:10px;">
+                    <input class="newsletter__input" type="email" placeholder="E-posta adresin" aria-label="E-posta adresi" required>
+                    <button class="btn btn--primary" type="submit" style="width:100%">Abone Ol</button>
+                </form>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- ============================= FOOTER ============================= -->
+    <footer class="footer">
+        <div class="footer__top container">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="logo logo--light">
+                    <svg class="logo__mark" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+                    </svg>
+                    <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+                </a>
+                <p class="footer__about">Türkiye'nin güvenilir araba yedek parça platformu. Orijinal ve yan sanayi ürünler, uzman destek ve hızlı teslimat.</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+                </div>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__heading">Kurumsal</h4>
+                <ul class="footer__links">
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="hakkimizda.html?tab=magazalar">Mağazalarımız</a></li>
+                    <li><a href="hakkimizda.html?tab=kariyer">Kariyer</a></li>
+                    <li><a href="hakkimizda.html?tab=bayilik">Bayilik</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__heading">Müşteri Hizmetleri</h4>
+                <ul class="footer__links">
+                    <li><a href="musteri.html">Sipariş Takibi</a></li>
+                    <li><a href="musteri.html?tab=iade">İade &amp; Değişim</a></li>
+                    <li><a href="musteri.html?tab=kargo">Kargo Bilgileri</a></li>
+                    <li><a href="musteri.html?tab=sss">Sıkça Sorulan Sorular</a></li>
+                </ul>
+            </div>
+            <div class="footer__col footer__col--news">
+                <h4 class="footer__heading">E-Bülten</h4>
+                <p class="footer__news-text">Kampanya ve indirimlerden ilk sen haberdar ol.</p>
+                <form class="newsletter" action="#" method="post">
+                    <input class="newsletter__input" type="email" name="email" placeholder="E-posta adresin" aria-label="E-posta adresi" required>
+                    <button class="btn btn--primary" type="submit">Abone Ol</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="footer__bottom-inner container">
+                <p class="footer__copy">© 2026 OtoParça. Tüm hakları saklıdır.</p>
+                <div class="footer__payments" aria-label="Kabul edilen ödeme yöntemleri">
+                    <span class="pay-chip">VISA</span>
+                    <span class="pay-chip">Mastercard</span>
+                    <span class="pay-chip">Troy</span>
+                    <span class="pay-chip">Havale</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Sayfanın başına dön">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

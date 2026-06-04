@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OtoParça'ya ücretsiz kayıt olun. Siparişlerinizi takip edin, indirimlerden yararlanın.">
+    <meta name="theme-color" content="#0d0f12">
+    <title>Kayıt Ol | OtoParça</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-page">
+    <div style="width:100%;max-width:480px;">
+
+        <div class="auth-card">
+
+            <div class="auth-card__header">
+                <a href="index.html" class="auth-card__logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 2 2 7v10l10 5 10-5V7L12 2z" stroke="#e10600" stroke-width="1.8" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3.2" stroke="#e10600" stroke-width="1.8"/>
+                    </svg>
+                    <span class="logo__text">Oto<span class="logo__accent">Parça</span></span>
+                </a>
+                <h1 class="auth-card__title">Hesap Oluştur</h1>
+                <p class="auth-card__sub">Ücretsiz kayıt ol, avantajlardan yararlan</p>
+            </div>
+
+            <div class="auth-card__body">
+
+                <div class="auth-error" id="reg-error" role="alert">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span id="reg-error-msg"></span>
+                </div>
+                <div class="auth-success" id="reg-success" role="status">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="1.6"/><polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <span>Hesabınız oluşturuldu! Yönlendiriliyor...</span>
+                </div>
+
+                <form id="register-form" novalidate>
+                    <!-- Ad Soyad -->
+                    <div class="auth-field">
+                        <label for="reg-name">Ad Soyad</label>
+                        <div class="auth-field__wrap">
+                            <svg class="auth-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            <input type="text" id="reg-name" placeholder="Adınız Soyadınız" autocomplete="name" required>
+                        </div>
+                    </div>
+
+                    <!-- E-posta -->
+                    <div class="auth-field">
+                        <label for="reg-email">E-Posta Adresi</label>
+                        <div class="auth-field__wrap">
+                            <svg class="auth-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.6"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.6"/></svg>
+                            <input type="email" id="reg-email" placeholder="ornek@mail.com" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <!-- Telefon (opsiyonel) -->
+                    <div class="auth-field">
+                        <label for="reg-phone">Telefon <span style="color:var(--color-text-muted);font-weight:400;">(opsiyonel)</span></label>
+                        <div class="auth-field__wrap">
+                            <svg class="auth-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.82 18a19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.6"/></svg>
+                            <input type="tel" id="reg-phone" placeholder="05XX XXX XX XX" autocomplete="tel">
+                        </div>
+                    </div>
+
+                    <!-- Şifre -->
+                    <div class="auth-field">
+                        <label for="reg-password">Şifre</label>
+                        <div class="auth-field__wrap">
+                            <svg class="auth-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            <input type="password" id="reg-password" placeholder="En az 6 karakter" autocomplete="new-password" required oninput="checkStrength(this.value)">
+                            <button type="button" class="auth-field__toggle" id="rpw-toggle" aria-label="Şifreyi göster/gizle" onclick="togglePw('reg-password','rpw-toggle')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
+                            </button>
+                        </div>
+                        <!-- Şifre gücü -->
+                        <div class="password-strength" id="strength-bars">
+                            <div class="strength-bar" id="bar1"></div>
+                            <div class="strength-bar" id="bar2"></div>
+                            <div class="strength-bar" id="bar3"></div>
+                            <div class="strength-bar" id="bar4"></div>
+                        </div>
+                        <div class="strength-label" id="strength-label"></div>
+                    </div>
+
+                    <!-- Şifre tekrar -->
+                    <div class="auth-field">
+                        <label for="reg-password2">Şifre Tekrar</label>
+                        <div class="auth-field__wrap">
+                            <svg class="auth-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            <input type="password" id="reg-password2" placeholder="Şifreyi tekrar girin" autocomplete="new-password" required>
+                        </div>
+                    </div>
+
+                    <!-- Kullanım koşulları -->
+                    <div class="auth-check">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            <a href="#" onclick="return false">Kullanım Koşulları</a> ve
+                            <a href="#" onclick="return false">Gizlilik Politikası</a>'nı okudum, kabul ediyorum.
+                        </label>
+                    </div>
+                    <div class="auth-check" style="margin-top:-10px;">
+                        <input type="checkbox" id="newsletter-opt">
+                        <label for="newsletter-opt">Kampanya ve indirimlerden haberdar olmak istiyorum (opsiyonel)</label>
+                    </div>
+
+                    <button class="btn btn--primary btn--lg btn--block" type="submit" id="reg-btn">
+                        Ücretsiz Hesap Oluştur
+                    </button>
+                </form>
+
+                <div class="auth-divider"><span>veya şununla devam et</span></div>
+
+                <button class="btn--social" type="button" onclick="socialLogin('Google')">
+                    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Google ile Kayıt Ol
+                </button>
+
+            </div>
+        </div>
+
+        <div class="auth-footer">
+            Zaten hesabın var mı? <a href="giris.html">Giriş Yap</a>
+        </div>
+        <p style="text-align:center;font-size:0.75rem;color:var(--color-text-muted);margin-top:16px;">
+            <a href="index.html" style="color:var(--color-text-muted);">← Ana Sayfaya Dön</a>
+        </p>
+    </div>
+</div>
+
+<div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>
+    // Zaten giriş yapılmışsa yönlendir
+    if (window.OTO_AUTH && window.OTO_AUTH.isLoggedIn()) {
+        window.location.href = 'hesap.html';
+    }
+
+    function togglePw(inputId, btnId) {
+        var input = document.getElementById(inputId);
+        var btn = document.getElementById(btnId);
+        var isText = input.type === 'text';
+        input.type = isText ? 'password' : 'text';
+        btn.innerHTML = isText
+            ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>'
+            : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    }
+
+    function checkStrength(pw) {
+        var score = 0;
+        if (pw.length >= 6)  { score++; }
+        if (pw.length >= 10) { score++; }
+        if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) { score++; }
+        if (/[0-9]/.test(pw) && /[^A-Za-z0-9]/.test(pw)) { score++; }
+
+        var bars   = ['bar1','bar2','bar3','bar4'];
+        var labels = ['', 'Zayıf', 'Orta', 'İyi', 'Güçlü'];
+        var label  = document.getElementById('strength-label');
+
+        bars.forEach(function(id, i) {
+            var el = document.getElementById(id);
+            el.className = 'strength-bar';
+            if (i < score) { el.classList.add('active-' + score); }
+        });
+        label.textContent = pw.length > 0 ? labels[score] : '';
+    }
+
+    function showError(msg) {
+        var box = document.getElementById('reg-error');
+        document.getElementById('reg-error-msg').textContent = msg;
+        box.classList.add('visible');
+        document.getElementById('reg-success').classList.remove('visible');
+    }
+    function hideMessages() {
+        document.getElementById('reg-error').classList.remove('visible');
+        document.getElementById('reg-success').classList.remove('visible');
+    }
+
+    // Sosyal kayıt (Google)
+    function socialLogin(provider) {
+        if (provider === 'Google') {
+            var width = 500, height = 600;
+            var left = (screen.width / 2) - (width / 2);
+            var top = (screen.height / 2) - (height / 2);
+            window.open('google-giris.html', 'GoogleLoginPopup', 'width=' + width + ',height=' + height + ',top=' + top + ',left=' + left);
+        } else {
+            if (typeof window.showToast === 'function') {
+                window.showToast(provider + ' ile kayıt bu demo sürümde desteklenmiyor.', 'info');
+            }
+        }
+    }
+
+    // Google Login postMessage dinleyicisi
+    window.addEventListener('message', function(event) {
+        if (event.data && event.data.type === 'GOOGLE_AUTH_SUCCESS') {
+            var googleUser = event.data.user;
+            var btn = document.getElementById('reg-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Google ile giriş yapılıyor...';
+            }
+            setTimeout(function() {
+                var result = window.OTO_AUTH.loginWithGoogle(googleUser.name, googleUser.email);
+                if (result.ok) {
+                    document.getElementById('reg-success').classList.add('visible');
+                    if (btn) {
+                        btn.textContent = '✓ Başarılı!';
+                        btn.style.backgroundColor = 'var(--color-success)';
+                    }
+                    setTimeout(function() { window.location.href = 'hesap.html'; }, 1000);
+                } else {
+                    showError('Google girişi başarısız oldu.');
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.textContent = 'Ücretsiz Hesap Oluştur';
+                    }
+                }
+            }, 600);
+        }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        hideMessages();
+
+        var name  = document.getElementById('reg-name').value.trim();
+        var email = document.getElementById('reg-email').value.trim();
+        var pw    = document.getElementById('reg-password').value;
+        var pw2   = document.getElementById('reg-password2').value;
+        var terms = document.getElementById('terms').checked;
+        var btn   = document.getElementById('reg-btn');
+
+        if (!name)  { showError('Ad Soyad alanı boş bırakılamaz.'); return; }
+        if (!email) { showError('Geçerli bir e-posta adresi girin.'); return; }
+        if (!pw)    { showError('Şifre alanı boş bırakılamaz.'); return; }
+        if (pw !== pw2) { showError('Şifreler eşleşmiyor. Lütfen kontrol edin.'); return; }
+        if (!terms) { showError('Devam etmek için kullanım koşullarını kabul etmelisiniz.'); return; }
+
+        btn.disabled = true;
+        btn.textContent = 'Hesap oluşturuluyor...';
+
+        setTimeout(function() {
+            var result = window.OTO_AUTH.register(name, email, pw);
+            if (result.ok) {
+                document.getElementById('reg-success').classList.add('visible');
+                btn.textContent = '✓ Hesap Oluşturuldu!';
+                btn.style.backgroundColor = 'var(--color-success)';
+                setTimeout(function() { window.location.href = 'hesap.html'; }, 1200);
+            } else {
+                showError(result.msg);
+                btn.disabled = false;
+                btn.textContent = 'Ücretsiz Hesap Oluştur';
+            }
+        }, 700);
+    });
+
+    ['reg-name','reg-email','reg-password','reg-password2'].forEach(function(id) {
+        document.getElementById(id).addEventListener('input', hideMessages);
+    });
+</script>
+</body>
+</html>
